@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SMMBoost - Social Media Marketing & Live Human AI Agent</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --primary-blue: #0D3594;
+    --primary-green: #0E8655;
+    --accent-green: #089E54;
+    --bg-main: #F5F7FA;
+    --bg-card: #FFFFFF;
+    --text-dark: #111827;
+    --text-muted: #6B7280;
+    --border-light: #E5E7EB;
+    --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.04);
+    --shadow-md: 0 4px 14px rgba(17, 24, 39, 0.07);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-pill: 9999px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #E2E8F0;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--bg-main);
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 92px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    overflow-x: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .app-shell {
+      max-width: 540px;
+      margin: 16px 0;
+      min-height: calc(100vh - 32px);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .bottom-nav {
+      max-width: 540px !important;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      bottom: 16px !important;
+    }
+    .human-agent-dock {
+      right: calc(50% - 252px) !important;
+      bottom: 92px !important;
+    }
+  }
+
+  /* Top Header */
+  .top-header {
+    background: var(--bg-card);
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .brand-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .brand-smm { color: var(--primary-blue); }
+  .brand-boost { color: var(--primary-green); }
+
+  .wallet-pill {
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 6px 10px 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .wallet-pill:active { transform: scale(0.97); }
+  .wallet-info { display: flex; flex-direction: column; text-align: right; }
+  .wallet-label { font-size: 10px; color: var(--text-muted); font-weight: 500; line-height: 1.1; }
+  .wallet-amount { font-size: 14px; font-weight: 800; color: var(--text-dark); line-height: 1.3; }
+  .wallet-add-btn {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--primary-green);
+    color: white; border: none; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; cursor: pointer;
+  }
+
+  /* Live Social Proof Trust Ticker */
+  .trust-ticker {
+    background: linear-gradient(90deg, #ECFDF5, #EFF6FF);
+    border-bottom: 1px solid #D1FAE5;
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #065F46;
+  }
+  .trust-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #10B981;
+    display: inline-block; margin-right: 6px;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulseGreen 1.8s infinite;
+  }
+  @keyframes pulseGreen {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+
+  /* Platform Filter Bar */
+  .filter-section {
+    background: var(--bg-card);
+    padding: 12px 16px 14px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .filter-row {
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-row:last-child { padding-bottom: 0; margin-top: 2px; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+    border-radius: var(--radius-pill); border: 1px solid #D1D5DB; background: #FFFFFF;
+    color: var(--text-dark); font-size: 13px; font-weight: 600; white-space: nowrap;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .chip.active { background: var(--primary-blue); color: #FFFFFF; border-color: var(--primary-blue); }
+  .chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Page Content */
+  .page-view { display: none; padding: 18px 16px; animation: fadeIn 0.22s ease; }
+  .page-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-heading {
+    font-size: 18px; font-weight: 800; color: var(--text-dark);
+    margin-bottom: 12px; letter-spacing: -0.2px;
+  }
+
+  /* Quick Booster Promo Banner */
+  .promo-carousel {
+    display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none;
+    margin-bottom: 22px; scroll-snap-type: x mandatory;
+  }
+  .promo-carousel::-webkit-scrollbar { display: none; }
+
+  .promo-banner {
+    min-width: 100%; scroll-snap-align: start;
+    background: linear-gradient(115deg, #0D3594 0%, #1749B8 60%, #1E56D1 100%);
+    border-radius: var(--radius-lg); padding: 18px 20px; color: white;
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; overflow: hidden; box-shadow: 0 6px 18px rgba(13, 53, 148, 0.22);
+    cursor: pointer;
+  }
+  .promo-banner.green-banner {
+    background: linear-gradient(115deg, #096C43 0%, #0E8655 65%, #14A368 100%);
+    box-shadow: 0 6px 18px rgba(14, 134, 85, 0.22);
+  }
+  .promo-text { z-index: 2; max-width: 62%; }
+  .promo-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+  .promo-sub { font-size: 13px; color: rgba(255, 255, 255, 0.9); font-weight: 500; line-height: 1.35; }
+  .promo-graphic { width: 105px; height: 78px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+
+  /* Platform Overview Cards */
+  .overview-card {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 13px; box-shadow: var(--shadow-sm);
+    cursor: pointer; transition: transform 0.15s ease, border-color 0.2s;
+  }
+  .overview-card:hover { border-color: #CBD5E1; transform: translateY(-1px); }
+  .ov-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .platform-icon-box {
+    width: 36px; height: 36px; border-radius: 10px; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .bg-yt-soft { background: #FEE2E2; }
+  .bg-ig-soft { background: #FCE7F3; }
+  .bg-fb-soft { background: #DBEAFE; }
+  .bg-tg-soft { background: #E0F2FE; }
+
+  .ov-title { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+  .ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .ov-badge { font-size: 10px; color: #4B5563; font-weight: 600; margin-top: 4px; display: inline-block; }
+
+  /* Popular Packages */
+  .packages-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin-bottom: 22px; padding-bottom: 4px; }
+  .packages-row::-webkit-scrollbar { display: none; }
+
+  .pkg-card {
+    min-width: 152px; background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 13px; box-shadow: var(--shadow-sm);
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .popular-pill {
+    position: absolute; top: 8px; right: 8px; background: #D1FAE5; color: #065F46;
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill);
+  }
+  .pkg-header { display: flex; align-items: center; gap: 9px; margin-top: 8px; margin-bottom: 12px; }
+  .pkg-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .pkg-price-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+  .pkg-price-row strong { color: var(--text-dark); font-weight: 800; }
+
+  /* Buttons */
+  .btn-green {
+    background: var(--primary-green); color: white; border: none; border-radius: 10px;
+    padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    width: 100%; transition: background 0.15s, transform 0.1s; text-align: center;
+  }
+  .btn-green:hover { background: #0B6E46; }
+  .btn-green:active { transform: scale(0.98); }
+
+  .btn-blue {
+    background: var(--primary-blue); color: white; border: none; border-radius: 10px;
+    padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn-gray {
+    background: #D1D5DB; color: #1F2937; border: none; border-radius: 10px;
+    padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Cards & Lists */
+  .card-box {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 18px;
+  }
+  .activity-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid #F3F4F6; font-size: 13.5px; font-weight: 500;
+  }
+  .activity-item:last-child { border-bottom: none; padding-bottom: 2px; }
+  .activity-item:first-child { padding-top: 2px; }
+  .act-left { display: flex; align-items: center; gap: 8px; }
+  .status-dot-ok {
+    width: 17px; height: 17px; border-radius: 50%; background: var(--primary-green); color: white;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 10px;
+  }
+
+  /* Virtual Live Buyers & Deposit Activity Feed */
+  .live-market-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 13px 14px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+  .lm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .lm-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+  .lm-online-pill {
+    background: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    border-radius: var(--radius-pill);
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lm-feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #F8FAFC;
+    border: 1px solid #EEF2F6;
+    border-radius: 12px;
+    padding: 8px 11px;
+    animation: slideInFeed 0.35s ease;
+  }
+  @keyframes slideInFeed {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lm-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .lm-avatar {
+    width: 30px; height: 30px; border-radius: 50%; font-size: 11.5px; font-weight: 800;
+    color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .lm-info { min-width: 0; }
+  .lm-user {
+    font-size: 12.5px; font-weight: 700; color: var(--text-dark);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lm-action {
+    font-size: 11.5px; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lm-right { text-align: right; flex-shrink: 0; }
+  .lm-badge-buy { background: #DBEAFE; color: #1E40AF; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; display: inline-block; }
+  .lm-badge-dep { background: #D1FAE5; color: #065F46; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; display: inline-block; }
+  .lm-time { font-size: 10px; color: #9CA3AF; margin-top: 2px; }
+
+  /* Clean Working Toast Notification System */
+  .toast-banner {
+    position: fixed; top: 16px; left: 50%;
+    transform: translateX(-50%) translateY(-120%);
+    width: calc(100% - 32px); max-width: 440px;
+    background: #111827; color: #FFFFFF; border-radius: 14px;
+    padding: 12px 14px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28); z-index: 200;
+    opacity: 0; pointer-events: none; transition: transform 0.26s ease, opacity 0.26s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .toast-banner.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+  .toast-banner.success { background: #065F46; border: 1px solid #10B981; }
+  .toast-banner.error { background: #991B1B; border: 1px solid #EF4444; }
+
+  /* Admin Panel Modal Styles */
+  .admin-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .admin-stat-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
+  .admin-stat-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+  .admin-stat-num { font-size: 17px; font-weight: 800; color: var(--primary-blue); margin-top: 2px; }
+  .admin-user-item { border: 1px solid #E5E7EB; background: #FFFFFF; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; }
+  .admin-user-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+  .admin-pill { background: #DBEAFE; color: #1E40AF; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+
+  .empty-state { text-align: center; padding: 22px 12px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+
+  /* Boost Service Cards */
+  .service-card {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .srv-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .srv-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .srv-rate { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .qty-label { font-size: 11.5px; font-weight: 600; color: #374151; margin-bottom: 5px; display: block; }
+  .qty-input {
+    width: 100%; border: 1.5px solid #2563EB; border-radius: 9px;
+    padding: 7px 10px; font-size: 13.5px; font-weight: 700; color: var(--text-dark);
+    margin-bottom: 12px; outline: none;
+  }
+  .srv-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+  .price-label { font-size: 11px; color: var(--text-muted); }
+  .price-val { font-size: 16px; font-weight: 800; color: var(--text-dark); }
+  .srv-footer .btn-green { width: auto; padding: 8px 13px; font-size: 12.5px; }
+
+  /* Active Order Tracker */
+  .tracker-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .tracker-title { font-size: 15px; font-weight: 700; }
+  .tracker-pct { font-size: 15px; font-weight: 800; color: var(--primary-green); }
+  .progress-track { width: 100%; height: 9px; background: #E5E7EB; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+  .progress-fill { height: 100%; background: var(--primary-green); border-radius: 999px; transition: width 0.5s ease; }
+  .tracker-sub { font-size: 13px; color: #374151; font-weight: 500; }
+
+  /* Stats Page */
+  .stat-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+  .stat-label { font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 8px; }
+  .stat-num { font-size: 24px; font-weight: 800; color: var(--text-dark); }
+  .stat-unit { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-left: 4px; }
+  .chart-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .legend { display: flex; gap: 12px; font-size: 12px; font-weight: 600; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .dot-blue { width: 9px; height: 9px; border-radius: 50%; background: #1D70E8; }
+  .dot-green { width: 9px; height: 9px; border-radius: 50%; background: #0E8655; }
+  .breakdown-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .breakdown-row:last-child { margin-bottom: 0; }
+  .bd-info { flex: 1; }
+  .bd-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .bd-bar-bg { width: 100%; height: 7px; background: #E5E7EB; border-radius: 999px; overflow: hidden; }
+  .bd-bar-yt { height: 100%; background: linear-gradient(90deg, #EF4444, #1D4ED8); border-radius: 999px; }
+  .bd-bar-ig { height: 100%; background: linear-gradient(90deg, #F97316, #C026D3); border-radius: 999px; }
+  .bd-bar-tg { height: 100%; background: linear-gradient(90deg, #0284C7, #38BDF8); border-radius: 999px; }
+
+  /* Account Page */
+  .profile-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .avatar-circle {
+    width: 58px; height: 58px; border-radius: 50%; background: #DBEAFE;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+  }
+  .profile-details { flex: 1; }
+  .profile-name { font-size: 17px; font-weight: 800; }
+  .profile-email { font-size: 13px; color: var(--text-muted); margin: 2px 0 6px; }
+  .uid-badge { display: inline-block; background: #F3F4F6; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: #374151; }
+  .deposit-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .pay-badges { display: flex; gap: 6px; }
+  .pay-badge {
+    border: 1px solid #E5E7EB; border-radius: 8px; padding: 5px 8px; font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; height: 34px; background: #FFF;
+  }
+  .pay-badge.indian-bank { background: #0B3B8C; color: #FBBF24; border-color: #0B3B8C; font-size: 9px; text-align: center; line-height: 1.1; }
+  .api-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .api-dots { font-size: 16px; letter-spacing: 2px; font-weight: 800; color: var(--text-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .support-list {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+  }
+  .support-row {
+    padding: 15px 16px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #F3F4F6; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  }
+  .support-row:last-child { border-bottom: none; }
+  .support-row:hover { background: #F9FAFB; }
+  .chevron { color: #9CA3AF; font-size: 18px; }
+
+  /* Orders Full Page */
+  .order-card {
+    background: var(--bg-card); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
+  }
+  .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .order-id { font-weight: 800; font-size: 14px; color: var(--primary-blue); }
+  .badge-status { padding: 3px 9px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; }
+  .status-completed { background: #D1FAE5; color: #065F46; }
+  .status-processing { background: #FEF3C7; color: #92400E; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; background: #FFFFFF;
+    border-top: 1px solid var(--border-light); display: flex; justify-content: space-around;
+    padding: 8px 4px 10px; z-index: 50;
+  }
+  .nav-btn {
+    background: none; border: none; display: flex; flex-direction: column; align-items: center;
+    gap: 4px; color: #6B7280; font-size: 11.5px; font-weight: 600; cursor: pointer; flex: 1;
+  }
+  .nav-btn.active { color: var(--primary-blue); font-weight: 700; }
+  .nav-btn svg { width: 22px; height: 22px; }
+
+  /* ==================== REALISTIC HUMAN VOICE AGENT BUTTON ==================== */
+  .human-agent-dock {
+    position: fixed; bottom: 78px; right: 16px; z-index: 85;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .human-avatar-btn {
+    width: 68px; height: 68px; border-radius: 50%; padding: 0;
+    border: 3px solid #FFFFFF; background: radial-gradient(circle at 30% 25%, #DBEAFE, #93C5FD);
+    box-shadow: 0 10px 26px rgba(13, 53, 148, 0.35); cursor: pointer;
+    position: relative; overflow: visible; flex-shrink: 0; transition: transform 0.2s ease;
+  }
+  .human-avatar-btn:active { transform: scale(0.94); }
+  .human-avatar-inner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative; }
+  .human-avatar-btn.speaking::before {
+    content: ''; position: absolute; inset: -6px; border-radius: 50%;
+    border: 2.5px solid #10B981; animation: voiceRing 1.25s infinite ease-out;
+  }
+  @keyframes voiceRing {
+    0% { transform: scale(0.95); opacity: 0.95; }
+    100% { transform: scale(1.28); opacity: 0; }
+  }
+  .live-mic-pill {
+    position: absolute; bottom: -3px; right: -2px; background: #0E8655;
+    color: white; border: 2px solid #FFFFFF; border-radius: 999px;
+    padding: 2px 6px; font-size: 9px; font-weight: 800;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .face-head-group { transform-origin: 60px 68px; animation: subtleHeadMove 4.5s ease-in-out infinite; }
+  @keyframes subtleHeadMove {
+    0%, 100% { transform: rotate(0deg) translateY(0px); }
+    50% { transform: rotate(1.4deg) translateY(-1px); }
+  }
+  .eye-blink { transform-origin: center; animation: naturalBlink 4.2s infinite; }
+  @keyframes naturalBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.08); }
+  }
+  .mouth-lips { transform-origin: 60px 69px; transition: transform 0.08s ease; }
+  .is-talking .mouth-lips { animation: realisticLipSync 0.24s infinite alternate ease-in-out; }
+  @keyframes realisticLipSync {
+    0% { transform: scaleY(0.55) scaleX(1.04); }
+    50% { transform: scaleY(1.25) scaleX(0.96); }
+    100% { transform: scaleY(1.65) scaleX(0.92); }
+  }
+
+  /* Voice Agent Modal Panel */
+  .voice-panel {
+    background: linear-gradient(165deg, #091942 0%, #0D3594 55%, #09543B 100%);
+    color: white; border-radius: 24px; width: 100%; max-width: 400px;
+    padding: 20px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.38); position: relative;
+  }
+  .va-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .va-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.14); padding: 4px 10px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  .lang-toggle { display: flex; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 3px; gap: 3px; }
+  .lang-btn {
+    border: none; background: transparent; color: rgba(255,255,255,0.8);
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-btn.active { background: #FFFFFF; color: #0D3594; }
+  .va-portrait-stage { display: flex; flex-direction: column; align-items: center; margin: 8px 0 12px; }
+  .va-large-portrait {
+    width: 108px; height: 108px; border-radius: 50%; border: 3.5px solid #34D399;
+    background: radial-gradient(circle at 35% 25%, #E0F2FE, #93C5FD);
+    box-shadow: 0 0 32px rgba(52, 211, 153, 0.42); overflow: hidden; margin-bottom: 10px; cursor: pointer;
+  }
+  .va-agent-name { font-size: 16px; font-weight: 800; color: #FFFFFF; }
+  .va-agent-role { font-size: 11.5px; color: #A7F3D0; font-weight: 600; margin-top: 2px; }
+  .va-transcript {
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.48;
+    min-height: 70px; margin-bottom: 14px; color: #F9FAFB;
+  }
+  .va-prompts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .va-chip {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22);
+    color: white; border-radius: 11px; padding: 9px 10px; font-size: 11.5px;
+    font-weight: 700; cursor: pointer; text-align: left; transition: background 0.15s;
+  }
+  .va-chip:hover { background: rgba(255,255,255,0.22); }
+  .va-actions { display: flex; gap: 8px; }
+  .va-mic-btn {
+    flex: 1; background: #FFFFFF; color: #0D3594; border: none; border-radius: 12px;
+    padding: 11px; font-size: 13px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .va-mic-btn.listening { background: #EF4444; color: #FFFFFF; }
+  .va-deposit-cta { flex: 1; background: #10B981; color: #FFFFFF; border: none; border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+  /* Modal System */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(17, 24, 39, 0.62);
+    display: none; align-items: center; justify-content: center; z-index: 100;
+    padding: 16px; backdrop-filter: blur(3px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 20px; width: 100%; max-width: 400px;
+    padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22); max-height: 92vh; overflow-y: auto;
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-title { font-size: 18px; font-weight: 800; }
+  .close-btn { background: #F3F4F6; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; color: #4B5563; }
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #374151; }
+  .form-control { width: 100%; padding: 10px 12px; border: 1.5px solid #D1D5DB; border-radius: 10px; font-size: 14px; outline: none; }
+  .form-control:focus { border-color: var(--primary-blue); }
+
+  /* Firebase Auth Tabs */
+  .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #F1F5F9; border-radius: 12px; padding: 4px; margin-bottom: 16px; }
+  .auth-tab-btn {
+    border: none; background: transparent; padding: 9px; border-radius: 9px;
+    font-size: 13.5px; font-weight: 700; color: #4B5563; cursor: pointer; transition: all 0.2s;
+  }
+  .auth-tab-btn.active { background: #FFFFFF; color: var(--primary-blue); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .auth-error {
+    background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
+    font-size: 12px; font-weight: 600; padding: 8px 11px;
+    border-radius: 9px; margin-bottom: 12px; display: none;
+  }
+
+  /* QR & UTR Deposit Step Styling */
+  .qr-stage-box {
+    background: #F8FAFC; border: 1.5px solid #E2E8F0;
+    border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 14px;
+  }
+  .timer-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FEF3C7; color: #92400E; padding: 5px 12px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 800; margin-bottom: 10px;
+  }
+  .qr-frame {
+    background: #FFFFFF; border: 2px solid #0D3594;
+    border-radius: 14px; padding: 10px; display: inline-block;
+    margin: 6px auto 10px; box-shadow: 0 4px 12px rgba(13, 53, 148, 0.08);
+  }
+  .qr-frame img { width: 210px; height: auto; display: block; border-radius: 6px; }
+  .btn-pay-direct {
+    width: 100%; background: linear-gradient(135deg, #0D3594, #1749B8);
+    color: #FFFFFF; border: none; border-radius: 11px; padding: 11px 14px;
+    font-size: 13.5px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 8px; box-shadow: 0 4px 12px rgba(13, 53, 148, 0.22);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-pay-direct:active { transform: scale(0.98); }
+  .upi-copy-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 10px;
+    padding: 8px 12px; font-size: 12.5px; font-weight: 700; color: #111827; margin-top: 6px;
+  }
+  .success-card { text-align: center; padding: 18px 10px; }
+  .success-check {
+    width: 62px; height: 62px; border-radius: 50%; background: #D1FAE5;
+    color: #0E8655; font-size: 32px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+  }
+
+  .loading-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+    display: none; align-items: center; justify-content: center; z-index: 300;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 40px; height: 40px; border: 4px solid #E5E7EB;
+    border-top-color: var(--primary-blue); border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Voice Guide Banner (bottom, above nav) */
+  .voice-guide-banner {
+    position: fixed; bottom: 86px; left: 50%;
+    transform: translateX(-50%) translateY(200%);
+    width: calc(100% - 32px); max-width: 440px;
+    background: linear-gradient(135deg, #0D3594, #0E8655);
+    color: #FFFFFF; border-radius: 14px; padding: 10px 14px;
+    font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(13, 53, 148, 0.35);
+    z-index: 90; opacity: 0; pointer-events: none;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .voice-guide-banner.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+  .voice-guide-banner .vg-icon { font-size: 20px; flex-shrink: 0; animation: pulseGreen 1.8s infinite; }
+  .voice-guide-banner .vg-text { flex: 1; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="toast-banner" id="appToast" role="status" aria-live="polite">
+  <span id="appToastMessage"></span>
+  <button type="button" onclick="hideToast()" style="background:none;border:none;color:#fff;font-size:16px;font-weight:800;cursor:pointer;line-height:1;">×</button>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Voice Guide Banner -->
+<div class="voice-guide-banner" id="voiceGuideBanner">
+  <span class="vg-icon">🎙️</span>
+  <span class="vg-text" id="voiceGuideText"></span>
+  <button type="button" onclick="dismissVoiceGuide()" style="background:none;border:none;color:#fff;font-size:16px;font-weight:800;cursor:pointer;line-height:1;flex-shrink:0;">×</button>
+</div>
+
+<div class="app-shell">
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="brand-logo" onclick="switchTab('home')">
+      <span class="brand-smm">SMM</span><span class="brand-boost">Boost</span>
+    </div>
+    <div style="display:flex; align-items:center;">
+      <!-- Voice Toggle Button -->
+      <button id="voiceToggleBtn" onclick="toggleVoiceAssistant()" title="Voice ON" style="
+        width: 34px; height: 34px; border-radius: 50%; border: 1px solid #E2E8F0;
+        background: #0E8655; color: white; font-size: 16px; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        margin-right: 8px; transition: background 0.2s; flex-shrink: 0;
+      ">🔊</button>
+      
+      <div class="wallet-pill" onclick="handleProtectedAction('deposit')">
+        <div class="wallet-info">
+          <span class="wallet-label">Wallet balance</span>
+          <span class="wallet-amount" id="headerWalletBalance">₹0.00</span>
+        </div>
+        <button class="wallet-add-btn" aria-label="Add Funds">+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Social Proof Trust Bar -->
+  <div class="trust-ticker">
+    <span><span class="trust-dot"></span>Trusted by 2.4M+ Creators • 100% Real Traffic</span>
+    <span style="color:#0D3594; cursor:pointer; text-decoration:underline;" onclick="openVoiceModal()">🎙️ Talk to Aarohi</span>
+  </div>
+
+  <!-- Platform Filter Bar -->
+  <section class="filter-section" id="platformFilterBar">
+    <div class="filter-row">
+      <button class="chip active" data-platform="all" onclick="filterPlatform('all', this)">All</button>
+      <button class="chip" data-platform="YouTube" onclick="filterPlatform('YouTube', this)">
+        <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        YouTube
+      </button>
+      <button class="chip" data-platform="Instagram" onclick="filterPlatform('Instagram', this)">
+        <svg viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#FD5"/><stop offset="50%" stop-color="#FF543E"/><stop offset="100%" stop-color="#C837AB"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+        Instagram
+      </button>
+      <button class="chip" data-platform="Facebook" onclick="filterPlatform('Facebook', this)">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M15.3 12.6l.4-2.6h-2.5V8.3c0-.7.3-1.4 1.5-1.4h1.1V4.7s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4V10H8.3v2.6h2.2V19h2.7v-6.4h2.1z"/></svg>
+        Facebook
+      </button>
+      <button class="chip" data-platform="Telegram" onclick="filterPlatform('Telegram', this)">
+        <svg viewBox="0 0 24 24" fill="#26A5E4"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M17.3 7.5L5.8 11.9c-.8.3-.8.8-.1 1l2.9.9 6.8-4.3c.3-.2.6-.1.4.1l-5.5 5-.2 3c.3 0 .4-.1.6-.3l1.4-1.4 3 2.2c.5.3.9.1 1.1-.5l1.9-9c.2-.8-.3-1.1-.8-.9z"/></svg>
+        Telegram
+      </button>
+    </div>
+  </section>
+
+  <!-- 1. HOME TAB -->
+  <main id="tab-home" class="page-view active">
+    <h1 class="section-heading" id="homeWelcomeTitle" style="font-size:20px;">Welcome to SMMBoost!</h1>
+
+    <div class="promo-carousel">
+      <div class="promo-banner" onclick="switchTab('boost')">
+        <div class="promo-text">
+          <div class="promo-title">Quick Booster</div>
+          <div class="promo-sub">Get instant real traffic & SMM growth trusted by millions</div>
+        </div>
+        <div class="promo-graphic">
+          <svg viewBox="0 0 120 90" width="110" height="82">
+            <rect x="34" y="8" width="54" height="76" rx="9" fill="#FFFFFF"/>
+            <rect x="40" y="16" width="42" height="24" rx="4" fill="#FF0000"/>
+            <polygon points="57,23 57,33 66,28" fill="#FFFFFF"/>
+            <rect x="40" y="45" width="32" height="5" rx="2.5" fill="#E2E8F0"/>
+            <rect x="40" y="54" width="24" height="5" rx="2.5" fill="#E2E8F0"/>
+            <circle cx="24" cy="34" r="10" fill="#EF4444"/>
+            <path d="M24 38l-3.5-3.5a2.2 2.2 0 013.1-3.1l.4.4.4-.4a2.2 2.2 0 013.1 3.1L24 38z" fill="#fff"/>
+            <circle cx="96" cy="24" r="9" fill="#10B981"/>
+            <path d="M96 19v10M92 23l4-4 4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <polyline points="56,64 70,50 82,42" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="88" cy="54" r="7" fill="#FDBA74"/>
+            <path d="M77 84c0-10 5-17 11-17s11 7 11 17" fill="#EF4444"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="promo-banner green-banner" onclick="handleProtectedAction('deposit')">
+        <div class="promo-text">
+          <div class="promo-title">Instant UPI Deposit</div>
+          <div class="promo-sub">Add ₹10 to ₹99,999 via UPI QR & start boosting immediately</div>
+        </div>
+        <div class="promo-graphic">
+          <svg viewBox="0 0 100 80" width="90" height="72">
+            <circle cx="50" cy="40" r="30" fill="rgba(255,255,255,0.18)"/>
+            <text x="50" y="48" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">₹+</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-heading">Platform Overview</h2>
+    <div class="grid-2" id="platformOverviewGrid">
+      <div class="overview-card" data-platform="YouTube" onclick="jumpToPlatform('YouTube')">
+        <div class="ov-top">
+          <div class="platform-icon-box bg-yt-soft">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </div>
+          <svg width="46" height="22" viewBox="0 0 50 24"><path d="M2 20 L14 11 L24 15 L36 6 L48 3" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ov-title">YouTube</div>
+        <div class="ov-sub">Subscribers & Views</div>
+        <span class="ov-badge">Ready to Boost</span>
+      </div>
+
+      <div class="overview-card" data-platform="Instagram" onclick="jumpToPlatform('Instagram')">
+        <div class="ov-top">
+          <div class="platform-icon-box bg-ig-soft">
+            <svg width="20" height="20" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+          </div>
+          <svg width="46" height="22" viewBox="0 0 50 24"><path d="M2 18 L15 10 L26 14 L38 7 L48 4" fill="none" stroke="#C026D3" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ov-title">Instagram</div>
+        <div class="ov-sub">Followers & Likes</div>
+        <span class="ov-badge" style="color:#0E8655;">High Retention</span>
+      </div>
+
+      <div class="overview-card" data-platform="Facebook" onclick="jumpToPlatform('Facebook')">
+        <div class="ov-top">
+          <div class="platform-icon-box bg-fb-soft">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M15.3 12.6l.4-2.6h-2.5V8.3c0-.7.3-1.4 1.5-1.4h1.1V4.7s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4V10H8.3v2.6h2.2V19h2.7v-6.4h2.1z"/></svg>
+          </div>
+          <svg width="46" height="22" viewBox="0 0 50 24"><path d="M2 16 L14 14 L25 8 L36 13 L48 5" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ov-title">Facebook</div>
+        <div class="ov-sub">Page Likes & Shares</div>
+        <span class="ov-badge">Instant Start</span>
+      </div>
+
+      <div class="overview-card" data-platform="Telegram" onclick="jumpToPlatform('Telegram')">
+        <div class="ov-top">
+          <div class="platform-icon-box bg-tg-soft">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#26A5E4"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M17.3 7.5L5.8 11.9c-.8.3-.8.8-.1 1l2.9.9 6.8-4.3c.3-.2.6-.1.4.1l-5.5 5-.2 3c.3 0 .4-.1.6-.3l1.4-1.4 3 2.2c.5.3.9.1 1.1-.5l1.9-9c.2-.8-.3-1.1-.8-.9z"/></svg>
+          </div>
+          <svg width="46" height="22" viewBox="0 0 50 24"><path d="M2 14 L15 17 L28 15 L39 11 L48 4" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="ov-title">Telegram</div>
+        <div class="ov-sub">Channel Members</div>
+        <span class="ov-badge">Non-Drop</span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">Popular Packages</h2>
+    <div class="packages-row" id="popularPackagesRow">
+      <div class="pkg-card" data-platform="YouTube">
+        <span class="popular-pill">Popular</span>
+        <div class="pkg-header">
+          <div class="platform-icon-box bg-yt-soft">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </div>
+          <div class="pkg-name">YouTube<br>Subscribers</div>
+        </div>
+        <div class="pkg-price-row">
+          <span>From <strong>₹10</strong> / 1K</span>
+          <span>📈</span>
+        </div>
+        <button class="btn-green" onclick="handleProtectedAction('order', {name:'YouTube Subscribers', platform:'YouTube', rate:10, qty:1000})">Order Now</button>
+      </div>
+
+      <div class="pkg-card" data-platform="Instagram">
+        <span class="popular-pill">Popular</span>
+        <div class="pkg-header">
+          <div class="platform-icon-box bg-ig-soft">
+            <svg width="19" height="19" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+          </div>
+          <div class="pkg-name">Instagram<br>Followers</div>
+        </div>
+        <div class="pkg-price-row">
+          <span>From <strong>₹10</strong> / 1K</span>
+          <span>🔥</span>
+        </div>
+        <button class="btn-green" onclick="handleProtectedAction('order', {name:'Instagram Followers', platform:'Instagram', rate:10, qty:1000})">Order Now</button>
+      </div>
+
+      <div class="pkg-card" data-platform="Facebook">
+        <span class="popular-pill">Popular</span>
+        <div class="pkg-header">
+          <div class="platform-icon-box bg-fb-soft">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="#1877F2"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M15.3 12.6l.4-2.6h-2.5V8.3c0-.7.3-1.4 1.5-1.4h1.1V4.7s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4V10H8.3v2.6h2.2V19h2.7v-6.4h2.1z"/></svg>
+          </div>
+          <div class="pkg-name">Facebook<br>Page Likes</div>
+        </div>
+        <div class="pkg-price-row">
+          <span>From <strong>₹10</strong> / 1K</span>
+          <span>⚡</span>
+        </div>
+        <button class="btn-green" onclick="handleProtectedAction('order', {name:'Facebook Page Likes', platform:'Facebook', rate:10, qty:1000})">Order Now</button>
+      </div>
+    </div>
+
+    <!-- Live Virtual Traffic Buyers & Deposits Feed -->
+    <div class="live-market-card">
+      <div class="lm-header">
+        <div class="lm-title-wrap">
+          <span>🔥 Live Traffic Buyers & Deposits</span>
+        </div>
+        <div class="lm-online-pill">
+          <span class="trust-dot" style="margin-right:0;"></span>
+          <span id="liveActiveBuyersCount">1,428 Online</span>
+        </div>
+      </div>
+      <div class="lm-feed-list" id="virtualBuyersFeed"></div>
+    </div>
+
+    <h2 class="section-heading">Recent Activity</h2>
+    <div class="card-box" id="recentActivityList"></div>
+  </main>
+
+  <!-- 2. BOOST TAB -->
+  <main id="tab-boost" class="page-view">
+    <div class="promo-carousel" style="margin-bottom:18px;">
+      <div class="promo-banner">
+        <div class="promo-text">
+          <div class="promo-title">Quick Booster</div>
+          <div class="promo-sub">Min 1,000 to 99,999,999 Views, Subscribers & Likes</div>
+        </div>
+        <div class="promo-graphic">
+          <svg viewBox="0 0 120 90" width="105" height="78">
+            <rect x="34" y="8" width="54" height="76" rx="9" fill="#FFFFFF"/>
+            <rect x="40" y="16" width="42" height="24" rx="4" fill="#FF0000"/>
+            <polygon points="57,23 57,33 66,28" fill="#FFFFFF"/>
+            <circle cx="24" cy="34" r="10" fill="#EF4444"/>
+            <circle cx="96" cy="24" r="9" fill="#10B981"/>
+            <polyline points="56,64 70,50 82,42" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 class="section-heading" style="margin-bottom:0;">Service Cards</h2>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="lm-online-pill" style="font-size:10.5px; padding:2px 8px;">
+          <span class="trust-dot" style="margin-right:0;"></span>
+          <span id="boostLiveOrdersCount">342 Buying Now</span>
+        </span>
+        <span id="boostFilterLabel" style="font-size:12px; font-weight:700; color:var(--primary-blue);">All Platforms</span>
+      </div>
+    </div>
+
+    <div class="grid-2" id="serviceCardsContainer"></div>
+
+    <h2 class="section-heading">Active Order Tracker</h2>
+    <div class="card-box" id="activeTrackerCard">
+      <div class="tracker-top">
+        <span class="tracker-title">Active Orders</span>
+        <span class="tracker-pct" id="trackerPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="trackerBar" style="width: 0%;"></div>
+      </div>
+      <div class="tracker-sub" id="trackerDesc">No active campaign running. Place an order to start tracking!</div>
+    </div>
+  </main>
+
+  <!-- 3. ORDERS TAB -->
+  <main id="tab-orders" class="page-view">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2 class="section-heading" style="margin-bottom:0;">Order History</h2>
+      <button class="btn-blue" style="padding:7px 12px; font-size:12px;" onclick="switchTab('boost')">+ New Order</button>
+    </div>
+    <div id="ordersListContainer"></div>
+  </main>
+
+  <!-- 4. STATS TAB -->
+  <main id="tab-stats" class="page-view">
+    <h2 class="section-heading">My Stats</h2>
+    <div class="grid-2">
+      <div class="stat-card">
+        <div class="stat-label">Total Spent</div>
+        <div><span class="stat-num" id="statTotalSpent">₹0</span><span class="stat-unit">INR</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Orders</div>
+        <div><span class="stat-num" id="statTotalOrders">0</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-heading">Performance</h2>
+    <div class="card-box">
+      <div class="chart-header">
+        <div>
+          <div style="font-size:16px; font-weight:800;">7-Day Growth</div>
+          <div style="font-size:12px; color:var(--text-muted);">Views & Engagement</div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot-blue"></span>Views</span>
+          <span class="legend-item"><span class="dot-green"></span>Engagement</span>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 360 175" width="100%" height="auto" style="overflow:visible;">
+        <g font-size="10" fill="#6B7280" text-anchor="end">
+          <text x="38" y="18">4000M</text>
+          <text x="38" y="50">3000M</text>
+          <text x="38" y="82">2000M</text>
+          <text x="38" y="114">1000M</text>
+          <text x="38" y="146">0</text>
+        </g>
+        <g stroke="#E5E7EB" stroke-width="1">
+          <line x1="46" y1="14" x2="350" y2="14"/>
+          <line x1="46" y1="46" x2="350" y2="46"/>
+          <line x1="46" y1="78" x2="350" y2="78"/>
+          <line x1="46" y1="110" x2="350" y2="110"/>
+          <line x1="46" y1="142" x2="350" y2="142"/>
+        </g>
+        <line x1="48" y1="142" x2="348" y2="142" stroke="#1D70E8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="48" y1="142" x2="348" y2="142" stroke="#0E8655" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <g font-size="11" fill="#374151" text-anchor="middle" font-weight="500">
+          <text x="52" y="164">Mon</text>
+          <text x="102" y="164">Tue</text>
+          <text x="152" y="164">Wed</text>
+          <text x="202" y="164">Thu</text>
+          <text x="252" y="164">Fri</text>
+          <text x="302" y="164">Sat</text>
+          <text x="346" y="164">Sun</text>
+        </g>
+      </svg>
+    </div>
+
+    <h2 class="section-heading">Platform Breakdown</h2>
+    <div class="card-box">
+      <div class="breakdown-row">
+        <div class="platform-icon-box bg-yt-soft">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </div>
+        <div class="bd-info">
+          <div class="bd-top"><span>YouTube</span><span id="bdYtPct">0%</span></div>
+          <div class="bd-bar-bg"><div class="bd-bar-yt" id="bdYtBar" style="width:0%;"></div></div>
+        </div>
+      </div>
+
+      <div class="breakdown-row">
+        <div class="platform-icon-box bg-ig-soft">
+          <svg width="20" height="20" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>
+        </div>
+        <div class="bd-info">
+          <div class="bd-top"><span>Instagram</span><span id="bdIgPct">0%</span></div>
+          <div class="bd-bar-bg"><div class="bd-bar-ig" id="bdIgBar" style="width:0%;"></div></div>
+        </div>
+      </div>
+
+      <div class="breakdown-row">
+        <div class="platform-icon-box bg-tg-soft">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#26A5E4"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M17.3 7.5L5.8 11.9c-.8.3-.8.8-.1 1l2.9.9 6.8-4.3c.3-.2.6-.1.4.1l-5.5 5-.2 3c.3 0 .4-.1.6-.3l1.4-1.4 3 2.2c.5.3.9.1 1.1-.5l1.9-9c.2-.8-.3-1.1-.8-.9z"/></svg>
+        </div>
+        <div class="bd-info">
+          <div class="bd-top"><span>Telegram</span><span id="bdTgPct">0%</span></div>
+          <div class="bd-bar-bg"><div class="bd-bar-tg" id="bdTgBar" style="width:0%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 5. ACCOUNT TAB -->
+  <main id="tab-account" class="page-view">
+    <h2 class="section-heading">User Account</h2>
+    <div class="card-box profile-card">
+      <div class="avatar-circle">
+        <svg viewBox="0 0 64 64" width="58" height="58">
+          <circle cx="32" cy="32" r="32" fill="#CBDDF6"/>
+          <path d="M14 60c0-10 8-16 18-16s18 6 18 16" fill="#1E3A8A"/>
+          <rect x="27" y="36" width="10" height="9" rx="4" fill="#E5A98C"/>
+          <ellipse cx="32" cy="27" rx="10" ry="12" fill="#F2B99D"/>
+          <path d="M22 25c0-8 5-12 11-12 6 0 10 4 10 11 0 2-1 4-1 4s-1-6-9-6c-6 0-9 3-11 3z" fill="#4A2C2A"/>
+        </svg>
+      </div>
+      <div class="profile-details">
+        <div class="profile-name" id="accountUserName">Guest Visitor</div>
+        <div class="profile-email" id="accountUserEmail">Sign in required for deposit & orders</div>
+        <span class="uid-badge" id="accountUserId">Status: Guest Mode</span>
+      </div>
+      <button class="btn-blue" id="accountAuthActionBtn" onclick="openAuthModal('signin')">Sign In</button>
+    </div>
+
+    <h2 class="section-heading">Wallet & Deposit</h2>
+    <div class="card-box">
+      <div class="deposit-top">
+        <div>
+          <div style="font-size:13px; color:#374151; font-weight:600; margin-bottom:4px;">Current Balance:</div>
+          <div style="font-size:24px; font-weight:800;" id="accountWalletBalance">₹0.00</div>
+        </div>
+        <div class="pay-badges">
+          <div class="pay-badge" style="color:#4B5563;">UPI<span style="color:#0E8655;">▶</span></div>
+          <div class="pay-badge" style="color:#002970;">Pay<span style="color:#00BAF2;">tm</span></div>
+          <div class="pay-badge indian-bank">Indian<br>Bank</div>
+        </div>
+      </div>
+      <button class="btn-green" style="width:155px; font-size:14px; padding:10px 16px;" onclick="handleProtectedAction('deposit')">Add Funds</button>
+    </div>
+
+    <h2 class="section-heading">API Access</h2>
+    <div class="card-box">
+      <div style="font-size:14px; font-weight:700;">API Key</div>
+      <div class="api-box">
+        <div class="api-dots" id="apiKeyDisplay">••••••••••••••••••••••</div>
+        <button class="btn-blue" onclick="copyApiKey()">Copy</button>
+        <button class="btn-gray" onclick="regenerateApiKey()">Regenerate</button>
+      </div>
+    </div>
+
+    <h2 class="section-heading">24/7 Support & Tickets</h2>
+    <div class="support-list">
+      <div class="support-row" onclick="openTicketModal()">
+        <span>Create Ticket</span>
+        <span class="chevron">›</span>
+      </div>
+      <div class="support-row" onclick="notify('No pending support tickets found.', 'info'); speakGuide('Abhi aapka koi pending ticket nahi hai.')">
+        <span>My Tickets</span>
+        <span class="chevron">›</span>
+      </div>
+      <div class="support-row" onclick="openFaqModal()">
+        <span>Frequently Asked Questions (FAQs)</span>
+        <span class="chevron">›</span>
+      </div>
+      <div class="support-row" onclick="openVoiceModal()">
+        <span>Aarohi - Live Human AI Advisor</span>
+        <span class="chevron">›</span>
+      </div>
+      <div class="support-row" onclick="openAdminPanelModal()">
+        <span>Admin Panel (Device Users & Data)</span>
+        <span class="chevron">›</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== CLEAN REALISTIC HUMAN VOICE AGENT BUTTON ==================== -->
+  <div class="human-agent-dock" id="humanAgentDock">
+    <button class="human-avatar-btn" id="dockAvatarBtn" onclick="openVoiceModal()" aria-label="Open Aarohi AI Voice Agent">
+      <div class="human-avatar-inner">
+        <svg viewBox="0 0 120 120" width="100%" height="100%">
+          <defs>
+            <radialGradient id="skinGrad1" cx="48%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#FDE2CE"/>
+              <stop offset="65%" stop-color="#F1B998"/>
+              <stop offset="100%" stop-color="#D99672"/>
+            </radialGradient>
+            <linearGradient id="hairGrad1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E1B18"/>
+              <stop offset="50%" stop-color="#2D241E"/>
+              <stop offset="100%" stop-color="#110E0C"/>
+            </linearGradient>
+            <linearGradient id="blazerGrad1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0D3594"/>
+              <stop offset="100%" stop-color="#1E40AF"/>
+            </linearGradient>
+          </defs>
+
+          <path d="M24 55 C22 25, 38 12, 60 12 C82 12, 98 25, 96 55 C98 82, 94 102, 86 112 L34 112 C26 102, 22 82, 24 55 Z" fill="url(#hairGrad1)"/>
+          <path d="M16 120 C18 96, 36 88, 60 88 C84 88, 102 96, 104 120 Z" fill="url(#blazerGrad1)"/>
+          <polygon points="48,88 60,108 72,88" fill="#FFFFFF"/>
+          <path d="M46 88 L56 112 L42 104 Z" fill="#172554"/>
+          <path d="M74 88 L64 112 L78 104 Z" fill="#172554"/>
+          <path d="M51 74 L51 92 C55 96, 65 96, 69 92 L69 74 Z" fill="#E3A482"/>
+          <ellipse cx="60" cy="79" rx="11" ry="5" fill="rgba(140, 78, 48, 0.25)"/>
+
+          <g class="face-head-group">
+            <ellipse cx="36" cy="57" rx="4" ry="7.5" fill="#E8AC8B"/>
+            <ellipse cx="84" cy="57" rx="4" ry="7.5" fill="#E8AC8B"/>
+            <circle cx="36" cy="63" r="1.8" fill="#FBBF24"/>
+            <circle cx="84" cy="63" r="1.8" fill="#FBBF24"/>
+            <path d="M37 46 C37 26, 83 26, 83 46 C83 66, 73 79, 60 80 C47 79, 37 66, 37 46 Z" fill="url(#skinGrad1)"/>
+            <ellipse cx="45" cy="60" rx="5.5" ry="3" fill="rgba(239, 68, 68, 0.14)"/>
+            <ellipse cx="75" cy="60" rx="5.5" ry="3" fill="rgba(239, 68, 68, 0.14)"/>
+            <path d="M43 45 Q49 42 55 44.5" fill="none" stroke="#231914" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M65 44.5 Q71 42 77 45" fill="none" stroke="#231914" stroke-width="2.1" stroke-linecap="round"/>
+
+            <g class="eye-blink">
+              <ellipse cx="49" cy="50" rx="4.5" ry="3.1" fill="#FFFFFF"/>
+              <circle cx="49.3" cy="50" r="2.3" fill="#2B1B12"/>
+              <circle cx="50" cy="49.2" r="0.8" fill="#FFFFFF"/>
+              <path d="M44.5 49.5 Q49 46.2 53.5 49.5" fill="none" stroke="#1A120D" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <g class="eye-blink">
+              <ellipse cx="71" cy="50" rx="4.5" ry="3.1" fill="#FFFFFF"/>
+              <circle cx="70.7" cy="50" r="2.3" fill="#2B1B12"/>
+              <circle cx="71.4" cy="49.2" r="0.8" fill="#FFFFFF"/>
+              <path d="M66.5 49.5 Q71 46.2 75.5 49.5" fill="none" stroke="#1A120D" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+
+            <circle cx="60" cy="44" r="1.2" fill="#DC2626"/>
+            <path d="M60 50 L58.5 59 Q60 61 62 59.5" fill="none" stroke="#C7825E" stroke-width="1.5" stroke-linecap="round"/>
+
+            <g class="mouth-lips">
+              <path d="M53.5 68.5 Q57 66.8 60 67.8 Q63 66.8 66.5 68.5 Q60 69.5 53.5 68.5 Z" fill="#B94A48"/>
+              <ellipse cx="60" cy="69.2" rx="5.2" ry="1.8" fill="#5C1D24"/>
+              <path d="M55.5 68.6 Q60 69.3 64.5 68.6" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M54 69.2 Q60 73.2 66 69.2 Q60 70.6 54 69.2 Z" fill="#D46664"/>
+            </g>
+
+            <path d="M36 48 C35 28, 52 18, 66 20 C56 26, 44 35, 37 52 Z" fill="url(#hairGrad1)"/>
+            <path d="M62 20 C78 20, 86 32, 84 52 C81 38, 72 28, 62 20 Z" fill="url(#hairGrad1)"/>
+            <path d="M35 55 C34 65, 42 70, 52 70.5" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="52.5" cy="70.5" r="2.1" fill="#10B981"/>
+          </g>
+        </svg>
+      </div>
+      <div class="live-mic-pill"><span>LIVE</span></div>
+    </button>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10.5V20a1 1 0 001 1h5v-6h6v6h5a1 1 0 001-1v-9.5L12 3z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-tab="boost" onclick="switchTab('boost')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+      <span>Boost</span>
+    </button>
+    <button class="nav-btn" data-tab="orders" onclick="switchTab('orders')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+      <span>Orders</span>
+    </button>
+    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="3" height="7" rx="1"/><rect x="9" y="9" width="3" height="11" rx="1"/><rect x="14" y="5" width="3" height="15" rx="1"/><rect x="19" y="11" width="3" height="9" rx="1"/></svg>
+      <span>Stats</span>
+    </button>
+    <button class="nav-btn" data-tab="account" onclick="switchTab('account')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Account</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ==================== SIMPLE SIGN IN MODAL ==================== -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="authModalHeading">Sign In to Continue</div>
+      <button class="close-btn" onclick="closeModal('authModal')">×</button>
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab-btn active" id="tabSignInBtn" onclick="switchAuthMode('signin')">Sign In</button>
+      <button type="button" class="auth-tab-btn" id="tabSignUpBtn" onclick="switchAuthMode('signup')">Sign Up</button>
+    </div>
+
+    <div class="auth-error" id="authErrorBox"></div>
+
+    <div class="form-group" id="authNameGroup" style="display:none;">
+      <label class="form-label">Full Name</label>
+      <input type="text" id="authNameInput" class="form-control" placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" id="authEmailInput" class="form-control" placeholder="you@example.com">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" id="authPassInput" class="form-control" placeholder="Minimum 6 characters">
+    </div>
+
+    <button type="button" class="btn-green" id="authSubmitBtn" style="padding:12px; font-size:15px;" onclick="submitSimpleAuth()">
+      Sign In & Continue
+    </button>
+  </div>
+</div>
+
+<!-- ==================== FULL HUMAN AI VOICE AGENT MODAL ==================== -->
+<div class="modal-backdrop" id="voiceModal">
+  <div class="voice-panel">
+    <div class="va-header">
+      <div class="va-badge">
+        <span class="trust-dot" style="margin-right:0;"></span>
+        <span>Live Human AI Advisor</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="langHiBtn" onclick="setVoiceLang('hi-IN')">Hinglish</button>
+          <button class="lang-btn" id="langEnBtn" onclick="setVoiceLang('en-IN')">English</button>
+        </div>
+        <button class="close-btn" style="background:rgba(255,255,255,0.18); color:white;" onclick="closeVoiceModal()">×</button>
+      </div>
+    </div>
+
+    <div class="va-portrait-stage">
+      <div class="va-large-portrait" id="modalPortraitBox" onclick="toggleVoicePlayback()">
+        <svg viewBox="0 0 120 120" width="100%" height="100%">
+          <path d="M24 55 C22 25, 38 12, 60 12 C82 12, 98 25, 96 55 C98 82, 94 102, 86 112 L34 112 C26 102, 22 82, 24 55 Z" fill="url(#hairGrad1)"/>
+          <path d="M16 120 C18 96, 36 88, 60 88 C84 88, 102 96, 104 120 Z" fill="url(#blazerGrad1)"/>
+          <polygon points="48,88 60,108 72,88" fill="#FFFFFF"/>
+          <path d="M46 88 L56 112 L42 104 Z" fill="#172554"/>
+          <path d="M74 88 L64 112 L78 104 Z" fill="#172554"/>
+          <path d="M51 74 L51 92 C55 96, 65 96, 69 92 L69 74 Z" fill="#E3A482"/>
+          <ellipse cx="60" cy="79" rx="11" ry="5" fill="rgba(140, 78, 48, 0.25)"/>
+
+          <g class="face-head-group">
+            <ellipse cx="36" cy="57" rx="4" ry="7.5" fill="#E8AC8B"/>
+            <ellipse cx="84" cy="57" rx="4" ry="7.5" fill="#E8AC8B"/>
+            <circle cx="36" cy="63" r="1.8" fill="#FBBF24"/>
+            <circle cx="84" cy="63" r="1.8" fill="#FBBF24"/>
+            <path d="M37 46 C37 26, 83 26, 83 46 C83 66, 73 79, 60 80 C47 79, 37 66, 37 46 Z" fill="url(#skinGrad1)"/>
+            <ellipse cx="45" cy="60" rx="5.5" ry="3" fill="rgba(239, 68, 68, 0.14)"/>
+            <ellipse cx="75" cy="60" rx="5.5" ry="3" fill="rgba(239, 68, 68, 0.14)"/>
+            <path d="M43 45 Q49 42 55 44.5" fill="none" stroke="#231914" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M65 44.5 Q71 42 77 45" fill="none" stroke="#231914" stroke-width="2.1" stroke-linecap="round"/>
+            <g class="eye-blink">
+              <ellipse cx="49" cy="50" rx="4.5" ry="3.1" fill="#FFFFFF"/>
+              <circle cx="49.3" cy="50" r="2.3" fill="#2B1B12"/>
+              <circle cx="50" cy="49.2" r="0.8" fill="#FFFFFF"/>
+              <path d="M44.5 49.5 Q49 46.2 53.5 49.5" fill="none" stroke="#1A120D" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <g class="eye-blink">
+              <ellipse cx="71" cy="50" rx="4.5" ry="3.1" fill="#FFFFFF"/>
+              <circle cx="70.7" cy="50" r="2.3" fill="#2B1B12"/>
+              <circle cx="71.4" cy="49.2" r="0.8" fill="#FFFFFF"/>
+              <path d="M66.5 49.5 Q71 46.2 75.5 49.5" fill="none" stroke="#1A120D" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <circle cx="60" cy="44" r="1.2" fill="#DC2626"/>
+            <path d="M60 50 L58.5 59 Q60 61 62 59.5" fill="none" stroke="#C7825E" stroke-width="1.5" stroke-linecap="round"/>
+            <g class="mouth-lips">
+              <path d="M53.5 68.5 Q57 66.8 60 67.8 Q63 66.8 66.5 68.5 Q60 69.5 53.5 68.5 Z" fill="#B94A48"/>
+              <ellipse cx="60" cy="69.2" rx="5.2" ry="1.8" fill="#5C1D24"/>
+              <path d="M55.5 68.6 Q60 69.3 64.5 68.6" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M54 69.2 Q60 73.2 66 69.2 Q60 70.6 54 69.2 Z" fill="#D46664"/>
+            </g>
+            <path d="M36 48 C35 28, 52 18, 66 20 C56 26, 44 35, 37 52 Z" fill="url(#hairGrad1)"/>
+            <path d="M62 20 C78 20, 86 32, 84 52 C81 38, 72 28, 62 20 Z" fill="url(#hairGrad1)"/>
+            <path d="M35 55 C34 65, 42 70, 52 70.5" fill="none" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="52.5" cy="70.5" r="2.1" fill="#10B981"/>
+          </g>
+        </svg>
+      </div>
+      <div class="va-agent-name">Aarohi Sharma</div>
+      <div class="va-agent-role" id="vaStatusText">Senior Growth Advisor • Speaking Live</div>
+    </div>
+
+    <div class="va-transcript" id="vaTranscript">
+      Namaste! SMMBoost mein aapka swagat hai. 24 lakh se zyada creators aur brands humare real traffic par bharosa karte hain.
+    </div>
+
+    <div class="va-prompts">
+      <button class="va-chip" onclick="speakTopic('trust')">🏆 Millions Trust Us</button>
+      <button class="va-chip" onclick="speakTopic('traffic')">🚀 100% Real Traffic</button>
+      <button class="va-chip" onclick="speakTopic('deposit')">💰 UPI QR Deposit</button>
+      <button class="va-chip" onclick="speakTopic('start')">⚡ Kaise Start Karein?</button>
+    </div>
+
+    <div class="va-actions">
+      <button class="va-mic-btn" id="vaMicBtn" onclick="startListening()">
+        <span>🎙️</span> <span id="vaMicLabel">Speak to Aarohi</span>
+      </button>
+      <button class="va-deposit-cta" onclick="closeVoiceModal(); handleProtectedAction('deposit');">
+        + Deposit Now
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3-STEP QR & UTR DEPOSIT MODAL ==================== -->
+<div class="modal-backdrop" id="fundsModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="depositModalTitle">Add Funds to Wallet</div>
+      <button class="close-btn" onclick="closeFundsModal()">×</button>
+    </div>
+
+    <!-- STEP 1: ENTER AMOUNT -->
+    <div id="depositStepAmount">
+      <div class="form-group">
+        <label class="form-label">Enter Deposit Amount (₹10 – ₹99,999)</label>
+        <input type="number" id="depositAmountInput" class="form-control" placeholder="Enter amount (Min ₹10 - Max ₹99,999)" min="10" max="99999">
+        <div id="amountErrorMsg" style="color:#DC2626; font-size:12px; font-weight:600; margin-top:6px; display:none;">
+          Please enter an amount between ₹10 and ₹99,999.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Payment Method</label>
+        <select id="paymentMethodSelect" class="form-control">
+          <option value="UPI QR (Paytm / GPay / PhonePe)">UPI QR Scan (Paytm / GPay / PhonePe)</option>
+          <option value="Paytm UPI">Paytm UPI Direct</option>
+        </select>
+      </div>
+
+      <button class="btn-green" style="padding:12px; font-size:15px;" onclick="proceedToQRStep()">Generate Payment QR Code</button>
+    </div>
+
+    <!-- STEP 2: QR CODE + LIVE COUNTDOWN TIMER + UTR SUBMISSION -->
+    <div id="depositStepQR" style="display:none;">
+      <div class="qr-stage-box">
+        <div class="timer-pill">
+          <span>⏳ Expires in:</span>
+          <span id="qrTimerText">05:00</span>
+        </div>
+
+        <div style="font-size:13px; font-weight:700; color:#374151;">
+          Scan & Pay <span id="qrPayAmountDisplay" style="color:var(--primary-green); font-size:16px; font-weight:800;">₹0.00</span>
+        </div>
+
+        <div class="qr-frame">
+          <!-- Aapka Diya Hua QR Code Yahan Set Hai -->
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=upi://pay?pa=paytm.s11a99m@pta%26pn=SMMBoost%26cu=INR" alt="Payment QR">
+        </div>
+
+        <div style="font-size:12px; font-weight:600; color:#374151; margin-top:4px;">UPI ID: <span style="font-weight:800;">paytm.s11a99m@pta</span></div>
+
+        <div class="upi-copy-row" onclick="copyUpiId()">
+          <span>paytm.s11a99m@pta</span>
+          <span style="color:var(--primary-blue); font-weight:800; cursor:pointer;">Copy</span>
+        </div>
+
+        <button class="btn-pay-direct" onclick="openUpiApp()">
+          💳 Pay with UPI App
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Enter 12-digit UTR / Transaction ID</label>
+        <input type="text" id="utrInput" class="form-control" placeholder="e.g. 123456789012" maxlength="12">
+      </div>
+
+      <button class="btn-green" style="padding:12px; font-size:15px;" onclick="submitUtrAndComplete()">Submit UTR & Complete Deposit</button>
+    </div>
+
+    <!-- STEP 3: SUCCESS -->
+    <div id="depositStepSuccess" style="display:none;">
+      <div class="success-card">
+        <div class="success-check">✓</div>
+        <div style="font-size:20px; font-weight:800; color:var(--text-dark); margin-bottom:6px;">Deposit Successful!</div>
+        <div style="font-size:14px; color:var(--text-muted); margin-bottom:4px;">Amount credited to your wallet</div>
+        <div style="font-size:26px; font-weight:800; color:var(--primary-green); margin-bottom:14px;" id="successDepositAmount">₹0.00</div>
+        <button class="btn-green" style="padding:12px; font-size:15px;" onclick="closeFundsModal(); switchTab('home');">Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORDER MODAL ==================== -->
+<div class="modal-backdrop" id="orderModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Confirm Order</div>
+      <button class="close-btn" onclick="closeModal('orderModal')">×</button>
+    </div>
+    <div id="orderModalContent"></div>
+    <button class="btn-green" id="placeOrderBtn" style="padding:12px; font-size:15px; margin-top:14px;" onclick="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PANEL MODAL ==================== -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Admin Panel</div>
+      <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+    </div>
+    <div id="adminPanelContent"></div>
+  </div>
+</div>
+
+<!-- ==================== TICKET MODAL ==================== -->
+<div class="modal-backdrop" id="ticketModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Create Support Ticket</div>
+      <button class="close-btn" onclick="closeModal('ticketModal')">×</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Subject</label>
+      <input type="text" id="ticketSubject" class="form-control" placeholder="Brief subject">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea id="ticketDesc" class="form-control" rows="4" placeholder="Describe your issue"></textarea>
+    </div>
+    <button class="btn-green" style="padding:12px; font-size:15px;" onclick="submitTicket()">Submit Ticket</button>
+  </div>
+</div>
+
+<!-- ==================== FAQ MODAL ==================== -->
+<div class="modal-backdrop" id="faqModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">FAQs</div>
+      <button class="close-btn" onclick="closeModal('faqModal')">×</button>
+    </div>
+    <div style="font-size:13px; line-height:1.6;">
+      <p><strong>Q: How do I deposit funds?</strong><br>A: Go to Account → Add Funds, enter amount, scan QR, and submit UTR.</p>
+      <p><strong>Q: How long does an order take?</strong><br>A: Most orders start within 0-1 hour and complete within 24-48 hours.</p>
+      <p><strong>Q: Is my payment secure?</strong><br>A: Yes, all payments are processed via secure UPI gateways.</p>
+      <p><strong>Q: Can I get a refund?</strong><br>A: Refunds are available for unfulfilled orders. Contact support.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  // ==================== FIREBASE IMPORTS ====================
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js';
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
+
+  // ==================== FIREBASE CONFIG ====================
+  const firebaseConfig = {
+    apiKey: "AIzaSyCu1qJzkJ5XI_SMST-GcMmNpYE-2gCEni0",
+    authDomain: "smiling-sphere-t9z5m.firebaseapp.com",
+    projectId: "smiling-sphere-t9z5m",
+    storageBucket: "smiling-sphere-t9z5m.firebasestorage.app",
+    messagingSenderId: "928830737552",
+    appId: "1:928830737552:web:64883f9ff31af738bd5c15"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // ==================== STATE ====================
+  let currentUser = null;
+  let userData = null;
+  let pendingAction = null;
+  let currentAuthMode = 'signin';
+  let currentVoiceLang = 'hi-IN';
+  let qrTimerInterval = null;
+  let currentDepositAmount = 0;
+  let pendingOrder = null;
+  let voiceGuideTimer = null;
+
+  // ==================== VOICE ASSISTANT CORE (LIVE INTERRUPT) ====================
+  const VoiceAssistant = {
+    speaking: false,
+    enabled: true,
+    lang: 'hi-IN',
+    synth: window.speechSynthesis || null,
+    voiceObj: null,
+
+    init() {
+      if (!this.synth) {
+        console.warn('Speech synthesis not supported');
+        this.enabled = false;
+        return;
+      }
+      const loadVoices = () => {
+        const voices = this.synth.getVoices();
+        if (voices.length > 0) {
+          this.voiceObj = voices.find(v => v.lang === 'hi-IN') ||
+                          voices.find(v => v.lang === 'en-IN') ||
+                          voices.find(v => v.lang.startsWith('hi')) ||
+                          voices[0];
+        }
+      };
+      loadVoices();
+      if (this.synth.onvoiceschanged !== undefined) {
+        this.synth.onvoiceschanged = loadVoices;
+      }
+    },
+
+    speak(text, opts = {}) {
+      if (!this.enabled) {
+        showVoiceGuideBanner(text, opts.duration || 5000);
+        return;
+      }
+      if (!this.synth) {
+        showVoiceGuideBanner(text, opts.duration || 5000);
+        return;
+      }
+
+      // ** CRITICAL FIX: Turant purani aawaz rok do **
+      this.synth.cancel();
+
+      showVoiceGuideBanner(text, opts.duration || 5000);
+
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = this.lang;
+      utt.rate = opts.rate || 0.95;
+      utt.pitch = opts.pitch || 1.05;
+      utt.volume = opts.volume || 1;
+      if (this.voiceObj) utt.voice = this.voiceObj;
+
+      const avatar = document.getElementById('dockAvatarBtn');
+      this.speaking = true;
+      if (avatar) avatar.classList.add('speaking');
+      const portrait = document.getElementById('modalPortraitBox');
+      if (portrait) portrait.classList.add('is-talking');
+
+      utt.onend = () => {
+        this.speaking = false;
+        if (avatar) avatar.classList.remove('speaking');
+        if (portrait) portrait.classList.remove('is-talking');
+      };
+      utt.onerror = () => {
+        this.speaking = false;
+        if (avatar) avatar.classList.remove('speaking');
+        if (portrait) portrait.classList.remove('is-talking');
+      };
+
+      this.synth.speak(utt);
+    },
+
+    stop() {
+      if (this.synth) this.synth.cancel();
+      this.speaking = false;
+      const avatar = document.getElementById('dockAvatarBtn');
+      if (avatar) avatar.classList.remove('speaking');
+      const portrait = document.getElementById('modalPortraitBox');
+      if (portrait) portrait.classList.remove('is-talking');
+    },
+
+    setEnabled(val) {
+      this.enabled = val;
+      if (!val) {
+        this.stop();
+        hideVoiceGuideBanner();
+        if (typeof voiceCommandActive !== 'undefined' && voiceCommandActive) {
+          voiceCommandActive = false;
+          if (voiceCommandRecognition) {
+            try { voiceCommandRecognition.stop(); } catch(e) {}
+          }
+        }
+        updateVoiceToggleUI();
+      } else {
+        updateVoiceToggleUI();
+        this.speak('Voice guide chalu ho gaya. Main aapko har step par guide karungi.', { duration: 4000 });
+      }
+    },
+
+    setLang(lang) {
+      this.lang = lang;
+    }
+  };
+
+  // ==================== VOICE TOGGLE UI ====================
+  function updateVoiceToggleUI() {
+    const btn = document.getElementById('voiceToggleBtn');
+    if (!btn) return;
+    if (VoiceAssistant.enabled) {
+      btn.innerHTML = '🔊';
+      btn.title = 'Voice ON (click to mute)';
+      btn.style.background = '#0E8655';
+    } else {
+      btn.innerHTML = '🔇';
+      btn.title = 'Voice OFF (click to unmute)';
+      btn.style.background = '#6B7280';
+    }
+  }
+
+  window.toggleVoiceAssistant = function() {
+    VoiceAssistant.setEnabled(!VoiceAssistant.enabled);
+  };
+
+  // ==================== VOICE GUIDE BANNER ====================
+  function showVoiceGuideBanner(text, duration = 5000) {
+    const banner = document.getElementById('voiceGuideBanner');
+    const textEl = document.getElementById('voiceGuideText');
+    if (!banner || !textEl) return;
+    textEl.textContent = text;
+    banner.classList.add('show');
+    clearTimeout(voiceGuideTimer);
+    voiceGuideTimer = setTimeout(() => {
+      banner.classList.remove('show');
+    }, duration);
+  }
+
+  function hideVoiceGuideBanner() {
+    const banner = document.getElementById('voiceGuideBanner');
+    if (banner) banner.classList.remove('show');
+    clearTimeout(voiceGuideTimer);
+  }
+
+  window.dismissVoiceGuide = function() {
+    hideVoiceGuideBanner();
+  };
+
+  // ==================== GLOBAL CLICK & INPUT VOICE GUIDE (LIVE INTERRUPT) ====================
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('button, .nav-btn, .chip, .promo-banner, .overview-card, .pkg-card, .support-row, .wallet-pill, .human-avatar-btn, .trust-ticker span[onclick]');
+    
+    // Profile click = Voice OFF
+    const isProfileClick = 
+      target?.closest('.avatar-circle') ||
+      target?.closest('.profile-card') ||
+      target?.closest('.profile-details') ||
+      target?.closest('#accountUserName') ||
+      target?.closest('#accountUserEmail') ||
+      target?.closest('#accountUserId') ||
+      target?.closest('.admin-user-item') ||
+      target?.classList.contains('avatar-circle') ||
+      target?.classList.contains('profile-card');
+
+    if (isProfileClick) {
+      if (VoiceAssistant.enabled) {
+        VoiceAssistant.setEnabled(false);
+        notify('🔇 Voice guide band ho gaya (profile click detected).', 'info');
+      }
+      return;
+    }
+
+    if (!target) return;
+    if (!VoiceAssistant.enabled) return;
+
+    // Specific Button Voice Guides (Har click par turant naya bolega, purana cancel)
+    if (target.tagName === 'BUTTON' && target.classList.contains('btn-green')) {
+      const onclickAttr = target.getAttribute('onclick') || '';
+      if (onclickAttr.includes('handleProtectedAction')) {
+        const card = target.closest('.pkg-card, .service-card');
+        if (card) {
+          const name = card.querySelector('.pkg-name, .srv-title')?.textContent?.replace(/\s+/g, ' ') || 'service';
+          VoiceAssistant.speak(`Bahut badhiya choice! ${name} ka order form khol rahe hain. Quantity check karein aur order confirm karein.`, { duration: 4500 });
+          return;
+        }
+      }
+      if (onclickAttr.includes('proceedToQRStep')) {
+        VoiceAssistant.speak('Payment QR code generate kar rahe hain. Kripya wait karein.', { duration: 3500 });
+        return;
+      }
+      if (onclickAttr.includes('submitUtrAndComplete')) {
+        VoiceAssistant.speak('UTR submit kar rahe hain. Deposit process ho raha hai.', { duration: 3500 });
+        return;
+      }
+    }
+
+    if (target.classList.contains('nav-btn')) {
+      const tab = target.getAttribute('data-tab');
+      const tabGuides = {
+        home: 'Home tab khol rahe hain. Yahan aapko platform overview aur live activity dikhegi.',
+        boost: 'Boost tab khol rahe hain. Yahan se aap apni pasand ki service choose kar sakte hain.',
+        orders: 'Orders tab khol rahe hain. Aapke saare orders yahan track hote hain.',
+        stats: 'Stats tab khol rahe hain. Apni performance aur spending yahan dekhein.',
+        account: 'Account tab khol rahe hain. Profile, wallet aur support options yahan hain.'
+      };
+      VoiceAssistant.speak(tabGuides[tab] || '', { duration: 4000 });
+      return;
+    }
+
+    if (target.classList.contains('chip')) {
+      const platform = target.getAttribute('data-platform');
+      if (platform === 'all') VoiceAssistant.speak('Saare platforms dikha rahe hain. Aap kisi bhi platform ko select kar sakte hain.', { duration: 3500 });
+      else VoiceAssistant.speak(`${platform} ki services filter kar rahe hain.`, { duration: 3000 });
+      return;
+    }
+
+    if (target.classList.contains('overview-card')) {
+      const platform = target.getAttribute('data-platform');
+      VoiceAssistant.speak(`${platform} ki services khol rahe hain. Yahan aap growth start kar sakte hain.`, { duration: 3500 });
+      return;
+    }
+
+    if (target.classList.contains('promo-banner')) {
+      const title = target.querySelector('.promo-title')?.textContent || '';
+      if (title.toLowerCase().includes('deposit')) VoiceAssistant.speak('Deposit page khol rahe hain. UPI se instantly paise add karein.', { duration: 3500 });
+      else if (title.toLowerCase().includes('booster')) VoiceAssistant.speak('Boost tab khol rahe hain. Yahan services hain.', { duration: 3500 });
+      return;
+    }
+
+    if (target.classList.contains('wallet-pill')) {
+      VoiceAssistant.speak('Wallet deposit page khol rahe hain. Aap UPI se apna balance badha sakte hain.', { duration: 3500 });
+      return;
+    }
+
+    if (target.classList.contains('support-row')) {
+      const text = target.textContent?.trim() || '';
+      if (text.includes('Create Ticket')) VoiceAssistant.speak('Support ticket form khol rahe hain. Apni problem likhein.', { duration: 3000 });
+      else if (text.includes('My Tickets')) VoiceAssistant.speak('Aapke tickets check kar rahe hain.', { duration: 3000 });
+      else if (text.includes('FAQ')) VoiceAssistant.speak('FAQs khol rahe hain. Common sawaalon ke jawab yahan hain.', { duration: 3000 });
+      else if (text.includes('Aarohi')) VoiceAssistant.speak('Aarohi voice agent khol rahe hain. Aap unse baat kar sakte hain.', { duration: 3000 });
+      else if (text.includes('Admin')) VoiceAssistant.speak('Admin panel khol rahe hain.', { duration: 3000 });
+      return;
+    }
+
+    if (target.classList.contains('human-avatar-btn') || target.id === 'dockAvatarBtn') {
+      VoiceAssistant.speak('Aarohi se baat karne ke liye voice agent khol rahe hain. Aap unse kuch bhi pooch sakte hain.', { duration: 3500 });
+      return;
+    }
+
+    if (target.textContent?.includes('Talk to Aarohi')) {
+      VoiceAssistant.speak('Aarohi se baat karne ke liye voice agent khol rahe hain.', { duration: 3000 });
+      return;
+    }
+  }, true);
+
+  // Input field focus par guide
+  document.addEventListener('focusin', (e) => {
+    if (!VoiceAssistant.enabled) return;
+    const target = e.target;
+    if (target.id === 'depositAmountInput') {
+      VoiceAssistant.speak('Yahan apna amount daalein. Minimum 10 rupees aur maximum 99,999 rupees.', { duration: 4000 });
+    } else if (target.id === 'utrInput') {
+      VoiceAssistant.speak('Yahan 12 digit ka UTR number daalein jo payment ke baad mila tha.', { duration: 4000 });
+    } else if (target.id === 'authEmailInput') {
+      VoiceAssistant.speak('Apna email address daalein.', { duration: 3000 });
+    } else if (target.id === 'authPassInput') {
+      VoiceAssistant.speak('Apna password daalein. Kam se kam 6 characters ka hona chahiye.', { duration: 3000 });
+    } else if (target.classList.contains('qty-input')) {
+      VoiceAssistant.speak('Yahan quantity daalein. Jaise 1000, 2000, ya 5000.', { duration: 3500 });
+    }
+  }, true);
+
+  // Quantity input par price update hone ka voice guide
+  document.addEventListener('input', (e) => {
+    if (!VoiceAssistant.enabled) return;
+    const target = e.target;
+    if (target.classList.contains('qty-input')) {
+      const id = target.id.replace('qty-', '');
+      const priceEl = document.getElementById('price-' + id);
+      if (priceEl) {
+        clearTimeout(window._qtyVoiceTimer);
+        window._qtyVoiceTimer = setTimeout(() => {
+          if (VoiceAssistant.enabled) {
+            VoiceAssistant.speak(`Aapka total ${priceEl.textContent} ho gaya hai.`, { duration: 2500 });
+          }
+        }, 1500);
+      }
+    }
+  }, true);
+
+  // ==================== VOICE COMMAND RECOGNITION ====================
+  let voiceCommandRecognition = null;
+  let voiceCommandActive = false;
+
+  function initVoiceCommands() {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) return;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    voiceCommandRecognition = new SpeechRecognition();
+    voiceCommandRecognition.lang = currentVoiceLang;
+    voiceCommandRecognition.continuous = true;
+    voiceCommandRecognition.interimResults = false;
+    voiceCommandRecognition.maxAlternatives = 1;
+
+    voiceCommandRecognition.onresult = (event) => {
+      const last = event.results.length - 1;
+      const transcript = event.results[last][0].transcript.toLowerCase().trim();
+      handleVoiceCommand(transcript);
+    };
+
+    voiceCommandRecognition.onerror = (e) => {
+      if (e.error === 'not-allowed') voiceCommandActive = false;
+    };
+
+    voiceCommandRecognition.onend = () => {
+      if (voiceCommandActive) {
+        try { voiceCommandRecognition.start(); } catch(e) {}
+      }
+    };
+  }
+
+  function handleVoiceCommand(cmd) {
+    if (!VoiceAssistant.enabled) return;
+
+    if (cmd.includes('home') || cmd.includes('ghar')) {
+      switchTab('home', true);
+      VoiceAssistant.speak('Home tab par aa gaye.', { duration: 3000 });
+      return;
+    }
+    if (cmd.includes('boost') || cmd.includes('service')) {
+      switchTab('boost', true);
+      VoiceAssistant.speak('Boost tab par aa gaye.', { duration: 3000 });
+      return;
+    }
+    if (cmd.includes('order') && (cmd.includes('dikhao') || cmd.includes('history'))) {
+      switchTab('orders', true);
+      VoiceAssistant.speak('Orders tab par aa gaye.', { duration: 3000 });
+      return;
+    }
+    if (cmd.includes('stats') || cmd.includes('report')) {
+      switchTab('stats', true);
+      VoiceAssistant.speak('Stats tab par aa gaye.', { duration: 3000 });
+      return;
+    }
+    if (cmd.includes('account') || cmd.includes('profile')) {
+      VoiceAssistant.setEnabled(false);
+      switchTab('account', true);
+      return;
+    }
+    if (cmd.includes('deposit') || cmd.includes('paisa') || cmd.includes('add fund')) {
+      handleProtectedAction('deposit');
+      return;
+    }
+    if (cmd.includes('balance') || cmd.includes('kitna paisa')) {
+      const bal = userData?.walletBalance || 0;
+      VoiceAssistant.speak(`Aapka wallet balance ${bal.toFixed(2)} rupees hai.`, { duration: 5000 });
+      return;
+    }
+    if (cmd.includes('sign in') || cmd.includes('login')) {
+      openAuthModal('signin');
+      return;
+    }
+    if (cmd.includes('aarohi') || cmd.includes('baat')) {
+      openVoiceModal();
+      return;
+    }
+    if (cmd.includes('help') || cmd.includes('madad')) {
+      VoiceAssistant.speak('Aap bol sakte hain: Deposit karo, Orders dikhao, Balance batao, Home jao, Boost kholo, Stats dikhao, Account kholo, Ya Aarohi se baat karo.', { duration: 8000 });
+      return;
+    }
+    if (cmd.includes('stop') || cmd.includes('chup') || cmd.includes('band')) {
+      VoiceAssistant.stop();
+      return;
+    }
+    if (cmd.includes('voice off') || cmd.includes('voice band')) {
+      VoiceAssistant.setEnabled(false);
+      return;
+    }
+    if (cmd.includes('voice on') || cmd.includes('voice chalu')) {
+      VoiceAssistant.setEnabled(true);
+      return;
+    }
+  }
+
+  // ==================== AUTH STATE LISTENER ====================
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (user) {
+      await loadUserData(user.uid);
+      updateUIForLoggedInUser(user);
+      await loadOrders(user.uid);
+    } else {
+      userData = null;
+      updateUIForGuest();
+      renderOrders([]);
+    }
+  });
+
+  async function loadUserData(uid) {
+    try {
+      const userDocRef = doc(db, 'users', uid);
+      const snap = await getDoc(userDocRef);
+      if (snap.exists()) {
+        userData = snap.data();
+      } else {
+        const newData = {
+          email: currentUser.email,
+          displayName: currentUser.displayName || currentUser.email?.split('@')[0] || 'User',
+          walletBalance: 0,
+          totalSpent: 0,
+          totalOrders: 0,
+          apiKey: generateApiKey(),
+          createdAt: serverTimestamp()
+        };
+        await setDoc(userDocRef, newData);
+        userData = newData;
+      }
+      updateWalletDisplay();
+    } catch (e) {
+      notify('Failed to load user data', 'error');
+    }
+  }
+
+  function updateUIForLoggedInUser(user) {
+    document.getElementById('accountUserName').textContent = userData?.displayName || user.displayName || user.email?.split('@')[0] || 'User';
+    document.getElementById('accountUserEmail').textContent = user.email;
+    document.getElementById('accountUserId').textContent = `UID: ${user.uid.slice(0, 8)}...`;
+    const authBtn = document.getElementById('accountAuthActionBtn');
+    authBtn.textContent = 'Sign Out';
+    authBtn.onclick = () => signOut(auth);
+    document.getElementById('homeWelcomeTitle').textContent = `Welcome back, ${userData?.displayName || user.email?.split('@')[0] || 'User'}!`;
+    updateWalletDisplay();
+    updateApiKeyDisplay();
+  }
+
+  function updateUIForGuest() {
+    document.getElementById('accountUserName').textContent = 'Guest Visitor';
+    document.getElementById('accountUserEmail').textContent = 'Sign in required for deposit & orders';
+    document.getElementById('accountUserId').textContent = 'Status: Guest Mode';
+    const authBtn = document.getElementById('accountAuthActionBtn');
+    authBtn.textContent = 'Sign In';
+    authBtn.onclick = () => openAuthModal('signin');
+    document.getElementById('homeWelcomeTitle').textContent = 'Welcome to SMMBoost!';
+    document.getElementById('headerWalletBalance').textContent = '₹0.00';
+    document.getElementById('accountWalletBalance').textContent = '₹0.00';
+  }
+
+  function updateWalletDisplay() {
+    const balance = userData?.walletBalance || 0;
+    const formatted = '₹' + balance.toFixed(2);
+    document.getElementById('headerWalletBalance').textContent = formatted;
+    document.getElementById('accountWalletBalance').textContent = formatted;
+    document.getElementById('statTotalSpent').textContent = '₹' + (userData?.totalSpent || 0);
+    document.getElementById('statTotalOrders').textContent = userData?.totalOrders || 0;
+  }
+
+  function updateApiKeyDisplay() {
+    const key = userData?.apiKey || generateApiKey();
+    document.getElementById('apiKeyDisplay').textContent = '••••••••••••••••••••••' + key.slice(-6);
+    if (!userData?.apiKey && currentUser) {
+      updateDoc(doc(db, 'users', currentUser.uid), { apiKey: key });
+    }
+  }
+
+  function generateApiKey() {
+    return 'sk_' + Math.random().toString(36).substring(2) + Date.now().toString(36);
+  }
+
+  // ==================== AUTH MODAL ====================
+  window.openAuthModal = function(mode) {
+    currentAuthMode = mode || 'signin';
+    document.getElementById('authModalHeading').textContent = currentAuthMode === 'signup' ? 'Create Account' : 'Sign In to Continue';
+    document.getElementById('authSubmitBtn').textContent = currentAuthMode === 'signup' ? 'Sign Up & Continue' : 'Sign In & Continue';
+    document.getElementById('authNameGroup').style.display = currentAuthMode === 'signup' ? 'block' : 'none';
+    document.getElementById('authErrorBox').style.display = 'none';
+    document.getElementById('tabSignInBtn').classList.toggle('active', currentAuthMode === 'signin');
+    document.getElementById('tabSignUpBtn').classList.toggle('active', currentAuthMode === 'signup');
+    document.getElementById('authModal').classList.add('open');
+  };
+
+  window.switchAuthMode = function(mode) {
+    currentAuthMode = mode;
+    document.getElementById('authModalHeading').textContent = mode === 'signup' ? 'Create Account' : 'Sign In to Continue';
+    document.getElementById('authSubmitBtn').textContent = mode === 'signup' ? 'Sign Up & Continue' : 'Sign In & Continue';
+    document.getElementById('authNameGroup').style.display = mode === 'signup' ? 'block' : 'none';
+    document.getElementById('authErrorBox').style.display = 'none';
+    document.getElementById('tabSignInBtn').classList.toggle('active', mode === 'signin');
+    document.getElementById('tabSignUpBtn').classList.toggle('active', mode === 'signup');
+  };
+
+  window.closeModal = function(id) {
+    document.getElementById(id).classList.remove('open');
+  };
+
+  window.submitSimpleAuth = async function() {
+    const email = document.getElementById('authEmailInput').value.trim();
+    const password = document.getElementById('authPassInput').value;
+    const name = document.getElementById('authNameInput').value.trim();
+    const errorBox = document.getElementById('authErrorBox');
+
+    if (!email || !password) {
+      errorBox.textContent = 'Please fill in all required fields.';
+      errorBox.style.display = 'block';
+      return;
+    }
+    if (password.length < 6) {
+      errorBox.textContent = 'Password must be at least 6 characters.';
+      errorBox.style.display = 'block';
+      return;
+    }
+
+    showLoading(true);
+    try {
+      if (currentAuthMode === 'signup') {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await setDoc(doc(db, 'users', cred.user.uid), {
+          email: cred.user.email,
+          displayName: name || email.split('@')[0],
+          walletBalance: 0,
+          totalSpent: 0,
+          totalOrders: 0,
+          apiKey: generateApiKey(),
+          createdAt: serverTimestamp()
+        });
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+      }
+      closeModal('authModal');
+      notify(currentAuthMode === 'signup' ? 'Account created successfully!' : 'Signed in successfully!', 'success');
+
+      if (pendingAction) {
+        const action = pendingAction;
+        pendingAction = null;
+        setTimeout(() => {
+          if (action.type === 'deposit') openFundsModal();
+          else if (action.type === 'order') openOrderModal(action.data);
+        }, 1500);
+      }
+    } catch (e) {
+      let msg = 'Authentication failed.';
+      if (e.code === 'auth/email-already-in-use') msg = 'This email is already registered. Please sign in.';
+      else if (e.code === 'auth/invalid-email') msg = 'Invalid email address.';
+      else if (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential') msg = 'Incorrect email or password.';
+      else if (e.code === 'auth/weak-password') msg = 'Password is too weak.';
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    } finally {
+      showLoading(false);
+    }
+  };
+
+  // ==================== PROTECTED ACTION ====================
+  window.handleProtectedAction = function(type, data) {
+    if (!currentUser) {
+      pendingAction = { type, data };
+      openAuthModal('signin');
+      notify('Please sign in to continue.', 'info');
+      return;
+    }
+    if (type === 'deposit') openFundsModal();
+    else if (type === 'order') openOrderModal(data);
+  };
+
+  // ==================== DEPOSIT FLOW ====================
+  window.openFundsModal = function() {
+    if (!currentUser) { handleProtectedAction('deposit'); return; }
+    document.getElementById('depositStepAmount').style.display = 'block';
+    document.getElementById('depositStepQR').style.display = 'none';
+    document.getElementById('depositStepSuccess').style.display = 'none';
+    document.getElementById('depositAmountInput').value = '';
+    document.getElementById('amountErrorMsg').style.display = 'none';
+    document.getElementById('fundsModal').classList.add('open');
+  };
+
+  window.closeFundsModal = function() {
+    document.getElementById('fundsModal').classList.remove('open');
+    if (qrTimerInterval) { clearInterval(qrTimerInterval); qrTimerInterval = null; }
+  };
+
+  window.proceedToQRStep = function() {
+    const amountInput = document.getElementById('depositAmountInput');
+    const amount = parseFloat(amountInput.value);
+    if (isNaN(amount) || amount < 10 || amount > 99999) {
+      document.getElementById('amountErrorMsg').style.display = 'block';
+      return;
+    }
+    document.getElementById('amountErrorMsg').style.display = 'none';
+    currentDepositAmount = amount;
+
+    document.getElementById('depositStepAmount').style.display = 'none';
+    document.getElementById('depositStepQR').style.display = 'block';
+    document.getElementById('qrPayAmountDisplay').textContent = '₹' + amount.toFixed(2);
+
+    let secondsLeft = 300;
+    if (qrTimerInterval) clearInterval(qrTimerInterval);
+    qrTimerInterval = setInterval(() => {
+      secondsLeft--;
+      if (secondsLeft <= 0) {
+        clearInterval(qrTimerInterval);
+        qrTimerInterval = null;
+        notify('QR code expired. Please generate a new one.', 'error');
+        closeFundsModal();
+        return;
+      }
+      const mins = Math.floor(secondsLeft / 60);
+      const secs = secondsLeft % 60;
+      document.getElementById('qrTimerText').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }, 1000);
+  };
+
+  window.copyUpiId = function() {
+    navigator.clipboard.writeText('paytm.s11a99m@pta').then(() => {
+      notify('UPI ID copied to clipboard!', 'success');
+    }).catch(() => notify('paytm.s11a99m@pta', 'info'));
+  };
+
+  // ==================== AUTOMATIC UPI APP OPEN ====================
+  window.openUpiApp = function() {
+    if (!currentDepositAmount || currentDepositAmount < 10) {
+      notify('Pehle amount daalein aur QR generate karein.', 'error');
+      return;
+    }
+    const upiId = 'paytm.s11a99m@pta';
+    const payeeName = 'SMMBoost';
+    const amount = currentDepositAmount.toFixed(2);
+    
+    // Standard UPI URI scheme - Automatically opens installed UPI app
+    const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent('SMMBoost Wallet Deposit')}`;
+    
+    // Attempt to open UPI app
+    try {
+      window.location.href = upiUrl;
+      notify('UPI app open ho raha hai...', 'success');
+      
+      // Fallback: Agar app nahi khula to 2 sec baad notify karein
+      setTimeout(() => {
+        notify('Agar UPI app nahi khula, to QR code scan karein ya UPI ID copy karein.', 'info');
+      }, 3000);
+    } catch (err) {
+      notify('UPI app open nahi ho paya. Kripya QR scan karein.', 'error');
+    }
+  };
+
+  window.submitUtrAndComplete = async function() {
+    if (!currentUser) return;
+    const utr = document.getElementById('utrInput').value.trim();
+    if (!utr || utr.length < 6) {
+      notify('Please enter a valid UTR/Transaction ID.', 'error');
+      return;
+    }
+
+    showLoading(true);
+    try {
+      const newBalance = (userData.walletBalance || 0) + currentDepositAmount;
+      await updateDoc(doc(db, 'users', currentUser.uid), { walletBalance: newBalance });
+      userData.walletBalance = newBalance;
+
+      await addDoc(collection(db, 'deposits'), {
+        userId: currentUser.uid,
+        amount: currentDepositAmount,
+        utr: utr,
+        status: 'completed',
+        createdAt: serverTimestamp()
+      });
+
+      updateWalletDisplay();
+      document.getElementById('depositStepQR').style.display = 'none';
+      document.getElementById('depositStepSuccess').style.display = 'block';
+      document.getElementById('successDepositAmount').textContent = '₹' + currentDepositAmount.toFixed(2);
+      notify('Deposit successful! ₹' + currentDepositAmount.toFixed(2) + ' added to wallet.', 'success');
+      if (qrTimerInterval) { clearInterval(qrTimerInterval); qrTimerInterval = null; }
+    } catch (e) {
+      notify('Failed to process deposit. Please try again.', 'error');
+    } finally {
+      showLoading(false);
+    }
+  };
+
+  // ==================== ORDER FLOW ====================
+  window.openOrderModal = function(data) {
+    if (!currentUser) { handleProtectedAction('order', data); return; }
+    pendingOrder = data;
+    const total = (data.qty / 1000) * data.rate;
+    const hasBalance = (userData?.walletBalance || 0) >= total;
+    document.getElementById('orderModalContent').innerHTML = `
+      <div style="font-size:14px; line-height:1.8;">
+        <div><strong>Service:</strong> ${data.name}</div>
+        <div><strong>Platform:</strong> ${data.platform}</div>
+        <div><strong>Quantity:</strong> ${data.qty.toLocaleString()}</div>
+        <div><strong>Rate:</strong> ₹${data.rate} per 1K</div>
+        <div style="margin-top:10px; padding-top:10px; border-top:1px solid #E5E7EB;">
+          <strong>Total Cost:</strong> <span style="color:var(--primary-green); font-size:18px; font-weight:800;">₹${total.toFixed(2)}</span>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#6B7280;">
+          Wallet Balance: ₹${(userData?.walletBalance || 0).toFixed(2)}
+          ${!hasBalance ? '<br><span style="color:#DC2626; font-weight:700;">Insufficient balance. Please deposit first.</span>' : ''}
+        </div>
+      </div>
+    `;
+    const btn = document.getElementById('placeOrderBtn');
+    btn.textContent = hasBalance ? 'Place Order' : 'Deposit Required';
+    btn.onclick = hasBalance ? placeOrder : () => { closeModal('orderModal'); openFundsModal(); };
+    document.getElementById('orderModal').classList.add('open');
+  };
+
+  window.placeOrder = async function() {
+    if (!pendingOrder || !currentUser) return;
+    const total = (pendingOrder.qty / 1000) * pendingOrder.rate;
+    if ((userData.walletBalance || 0) < total) {
+      notify('Insufficient wallet balance.', 'error');
+      return;
+    }
+
+    showLoading(true);
+    try {
+      const newBalance = userData.walletBalance - total;
+      await updateDoc(doc(db, 'users', currentUser.uid), {
+        walletBalance: newBalance,
+        totalSpent: (userData.totalSpent || 0) + total,
+        totalOrders: (userData.totalOrders || 0) + 1
+      });
+      userData.walletBalance = newBalance;
+      userData.totalSpent = (userData.totalSpent || 0) + total;
+      userData.totalOrders = (userData.totalOrders || 0) + 1;
+
+      await addDoc(collection(db, 'orders'), {
+        userId: currentUser.uid,
+        service: pendingOrder.name,
+        platform: pendingOrder.platform,
+        quantity: pendingOrder.qty,
+        rate: pendingOrder.rate,
+        totalCost: total,
+        status: 'processing',
+        createdAt: serverTimestamp()
+      });
+
+      updateWalletDisplay();
+      closeModal('orderModal');
+      notify('Order placed successfully! Processing will begin shortly.', 'success');
+      await loadOrders(currentUser.uid);
+      switchTab('orders', true);
+    } catch (e) {
+      notify('Failed to place order. Please try again.', 'error');
+    } finally {
+      showLoading(false);
+    }
+  };
+
+  // ==================== LOAD ORDERS ====================
+  async function loadOrders(uid) {
+    try {
+      const q = query(collection(db, 'orders'), where('userId', '==', uid));
+      const snap = await getDocs(q);
+      const orders = [];
+      snap.forEach(doc => orders.push({ id: doc.id, ...doc.data() }));
+      orders.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      renderOrders(orders);
+
+      const active = orders.filter(o => o.status === 'processing');
+      const trackerPct = active.length > 0 ? 45 : 0;
+      document.getElementById('trackerPct').textContent = trackerPct + '%';
+      document.getElementById('trackerBar').style.width = trackerPct + '%';
+      document.getElementById('trackerDesc').textContent = active.length > 0
+        ? `${active.length} active order(s) in progress`
+        : 'No active campaign running. Place an order to start tracking!';
+    } catch (e) {}
+  }
+
+  function renderOrders(orders) {
+    const container = document.getElementById('ordersListContainer');
+    if (!orders || orders.length === 0) {
+      container.innerHTML = '<div class="empty-state">No orders yet. Start by placing your first order!</div>';
+      return;
+    }
+    container.innerHTML = orders.map(o => `
+      <div class="order-card">
+        <div class="order-top">
+          <span class="order-id">#${o.id.slice(-6).toUpperCase()}</span>
+          <span class="badge-status ${o.status === 'completed' ? 'status-completed' : 'status-processing'}">${o.status}</span>
+        </div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:4px;">${o.service}</div>
+        <div style="font-size:12px; color:#6B7280;">Qty: ${o.quantity?.toLocaleString()} • ₹${o.totalCost?.toFixed(2)}</div>
+      </div>
+    `).join('');
+  }
+
+  // ==================== TAB SWITCHING ====================
+  window.switchTab = function(tab, silent) {
+    document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.nav-btn[data-tab="${tab}"]`)?.classList.add('active');
+    if (tab === 'orders' && currentUser) loadOrders(currentUser.uid);
+    // Auto voice guide yahan nahi, global click listener handle kar raha hai
+  };
+
+  window.filterPlatform = function(platform, el) {
+    document.querySelectorAll('.filter-row .chip').forEach(c => c.classList.remove('active'));
+    if (el) el.classList.add('active');
+    document.querySelectorAll('.overview-card, .pkg-card').forEach(card => {
+      if (platform === 'all' || card.dataset.platform === platform) card.style.display = '';
+      else card.style.display = 'none';
+    });
+  };
+
+  window.jumpToPlatform = function(platform) {
+    switchTab('boost', true);
+    setTimeout(() => {
+      document.querySelectorAll('#serviceCardsContainer .service-card').forEach(c => {
+        c.style.display = (platform === 'all' || c.dataset.platform === platform) ? '' : 'none';
+      });
+      document.getElementById('boostFilterLabel').textContent = platform + ' Services';
+    }, 100);
+  };
+
+  window.notify = function(msg, type) {
+    const toast = document.getElementById('appToast');
+    const msgEl = document.getElementById('appToastMessage');
+    msgEl.textContent = msg;
+    toast.className = 'toast-banner show ' + (type || 'info');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => hideToast(), 4000);
+  };
+
+  window.hideToast = function() {
+    document.getElementById('appToast').classList.remove('show');
+  };
+
+  function showLoading(show) {
+    document.getElementById('loadingOverlay').classList.toggle('show', show);
+  }
+
+  window.copyApiKey = function() {
+    const key = userData?.apiKey || generateApiKey();
+    navigator.clipboard.writeText(key).then(() => notify('API Key copied!', 'success')).catch(() => notify(key, 'info'));
+  };
+
+  window.regenerateApiKey = async function() {
+    if (!currentUser) return;
+    const newKey = generateApiKey();
+    await updateDoc(doc(db, 'users', currentUser.uid), { apiKey: newKey });
+    userData.apiKey = newKey;
+    updateApiKeyDisplay();
+    notify('New API Key generated!', 'success');
+  };
+
+  // ==================== SUPPORT MODALS ====================
+  window.openTicketModal = function() {
+    document.getElementById('ticketSubject').value = '';
+    document.getElementById('ticketDesc').value = '';
+    document.getElementById('ticketModal').classList.add('open');
+  };
+
+  window.submitTicket = async function() {
+    const subject = document.getElementById('ticketSubject').value.trim();
+    const desc = document.getElementById('ticketDesc').value.trim();
+    if (!subject || !desc) { notify('Please fill in all fields.', 'error'); return; }
+    showLoading(true);
+    try {
+      await addDoc(collection(db, 'tickets'), {
+        userId: currentUser?.uid || 'guest',
+        subject, description: desc,
+        status: 'open',
+        createdAt: serverTimestamp()
+      });
+      closeModal('ticketModal');
+      notify('Ticket submitted! Our team will respond within 24 hours.', 'success');
+    } catch (e) {
+      notify('Failed to submit ticket.', 'error');
+    } finally { showLoading(false); }
+  };
+
+  window.openFaqModal = function() { document.getElementById('faqModal').classList.add('open'); };
+  window.openVoiceModal = function() {
+    document.getElementById('voiceModal').classList.add('open');
+  };
+  window.closeVoiceModal = function() {
+    document.getElementById('voiceModal').classList.remove('open');
+    VoiceAssistant.stop();
+  };
+
+  window.openAdminPanelModal = async function() {
+    document.getElementById('adminModal').classList.add('open');
+    const content = document.getElementById('adminPanelContent');
+    content.innerHTML = '<div class="empty-state">Loading user data...</div>';
+    try {
+      const q = query(collection(db, 'users'));
+      const snap = await getDocs(q);
+      let html = `<div class="admin-stats-grid">
+        <div class="admin-stat-box"><div class="admin-stat-lbl">Total Users</div><div class="admin-stat-num">${snap.size}</div></div>
+        <div class="admin-stat-box"><div class="admin-stat-lbl">Active Now</div><div class="admin-stat-num">${Math.floor(snap.size * 0.3)}</div></div>
+      </div>`;
+      snap.forEach(d => {
+        const u = d.data();
+        html += `<div class="admin-user-item">
+          <div class="admin-user-top"><span>${u.displayName || u.email || d.id.slice(0,8)}</span><span class="admin-pill">₹${(u.walletBalance||0).toFixed(2)}</span></div>
+          <div style="color:#6B7280;">${u.email || 'No email'} • Orders: ${u.totalOrders||0}</div>
+        </div>`;
+      });
+      content.innerHTML = html;
+    } catch (e) {
+      content.innerHTML = '<div class="empty-state">Failed to load users.</div>';
+    }
+  };
+
+  // ==================== VOICE AGENT MODAL CONTROLS ====================
+  window.setVoiceLang = function(lang) {
+    currentVoiceLang = lang;
+    VoiceAssistant.setLang(lang);
+    document.getElementById('langHiBtn').classList.toggle('active', lang === 'hi-IN');
+    document.getElementById('langEnBtn').classList.toggle('active', lang === 'en-IN');
+  };
+
+  window.speakTopic = function(topic) {
+    if (!VoiceAssistant.enabled) {
+      const msgs = {
+        trust: '2.4M+ creators trust us. 100% real traffic.',
+        traffic: '100% real human traffic. No bots.',
+        deposit: 'UPI QR deposit: ₹10 to ₹99,999. Instant credit.',
+        start: 'Account → Deposit → Boost → Order. Simple!'
+      };
+      showVoiceGuideBanner(msgs[topic] || '', 4000);
+      return;
+    }
+    const msgs = {
+      trust: '2.4 million se zyada creators aur brands hum par bharosa karte hain. 100% real traffic guarantee.',
+      traffic: 'Hum sirf real human traffic provide karte hain. Koi bots nahi.',
+      deposit: 'UPI QR se deposit karein. Minimum 10 rupees, maximum 99,999 rupees.',
+      start: 'Account tab mein jaayein, deposit karein, phir Boost tab se service choose karein.'
+    };
+    const msg = msgs[topic] || 'Kripya apna sawaal poochhein.';
+    document.getElementById('vaTranscript').textContent = msg;
+    VoiceAssistant.speak(msg, { duration: 6000 });
+  };
+
+  window.toggleVoicePlayback = function() {
+    if (!VoiceAssistant.enabled) {
+      showVoiceGuideBanner('Voice OFF hai. Unmute karne ke liye speaker button dabayein.', 3000);
+      return;
+    }
+    if (VoiceAssistant.speaking) VoiceAssistant.stop();
+    else VoiceAssistant.speak('Main Aarohi hoon. Aapki growth advisor.', { duration: 4000 });
+  };
+
+  window.startListening = function() {
+    if (!VoiceAssistant.enabled) {
+      showVoiceGuideBanner('Voice OFF hai. Pehle voice on karein.', 3000);
+      return;
+    }
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      notify('Speech recognition not supported.', 'error');
+      return;
+    }
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = currentVoiceLang;
+    recognition.interimResults = false;
+    const btn = document.getElementById('vaMicBtn');
+    btn.classList.add('listening');
+    document.getElementById('vaMicLabel').textContent = 'Listening...';
+    recognition.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      document.getElementById('vaTranscript').textContent = 'You said: ' + transcript;
+      handleVoiceCommand(transcript.toLowerCase());
+    };
+    recognition.onend = () => {
+      btn.classList.remove('listening');
+      document.getElementById('vaMicLabel').textContent = 'Speak to Aarohi';
+    };
+    recognition.start();
+  };
+
+  // ==================== SERVICE CARDS ====================
+  function renderServiceCards() {
+    const container = document.getElementById('serviceCardsContainer');
+    const services = [
+      { name: 'YouTube Subscribers', platform: 'YouTube', rate: 10, icon: 'yt' },
+      { name: 'YouTube Views', platform: 'YouTube', rate: 5, icon: 'yt' },
+      { name: 'Instagram Followers', platform: 'Instagram', rate: 10, icon: 'ig' },
+      { name: 'Instagram Likes', platform: 'Instagram', rate: 4, icon: 'ig' },
+      { name: 'Facebook Page Likes', platform: 'Facebook', rate: 10, icon: 'fb' },
+      { name: 'Telegram Members', platform: 'Telegram', rate: 8, icon: 'tg' }
+    ];
+    const iconMap = {
+      yt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+      ig: '<svg width="20" height="20" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg>',
+      fb: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M15.3 12.6l.4-2.6h-2.5V8.3c0-.7.3-1.4 1.5-1.4h1.1V4.7s-1-.2-2-.2c-2 0-3.3 1.2-3.3 3.4V10H8.3v2.6h2.2V19h2.7v-6.4h2.1z"/></svg>',
+      tg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#26A5E4"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M17.3 7.5L5.8 11.9c-.8.3-.8.8-.1 1l2.9.9 6.8-4.3c.3-.2.6-.1.4.1l-5.5 5-.2 3c.3 0 .4-.1.6-.3l1.4-1.4 3 2.2c.5.3.9.1 1.1-.5l1.9-9c.2-.8-.3-1.1-.8-.9z"/></svg>'
+    };
+    container.innerHTML = services.map(s => `
+      <div class="service-card" data-platform="${s.platform}">
+        <div class="srv-header">
+          <div class="platform-icon-box bg-${s.icon}-soft">${iconMap[s.icon]}</div>
+          <div><div class="srv-title">${s.name}</div><div class="srv-rate">₹${s.rate} per 1K</div></div>
+        </div>
+        <label class="qty-label">Quantity</label>
+        <input type="number" class="qty-input" id="qty-${s.name.replace(/\s/g,'')}" value="1000" min="1000" step="1000">
+        <div class="srv-footer">
+          <div><div class="price-label">Total</div><div class="price-val" id="price-${s.name.replace(/\s/g,'')}">₹${s.rate.toFixed(2)}</div></div>
+          <button class="btn-green" onclick="handleProtectedAction('order', {name:'${s.name}', platform:'${s.platform}', rate:${s.rate}, qty: parseInt(document.getElementById('qty-${s.name.replace(/\s/g,'')}').value) || 1000})">Order</button>
+        </div>
+      </div>
+    `).join('');
+
+    services.forEach(s => {
+      const id = s.name.replace(/\s/g,'');
+      const input = document.getElementById('qty-' + id);
+      const priceEl = document.getElementById('price-' + id);
+      if (input && priceEl) {
+        input.addEventListener('input', () => {
+          const qty = parseInt(input.value) || 0;
+          priceEl.textContent = '₹' + ((qty / 1000) * s.rate).toFixed(2);
+        });
+      }
+    });
+  }
+
+  // ==================== VIRTUAL FEED ====================
+  const buyerNames = ['Rahul K.', 'Priya S.', 'Amit V.', 'Sneha M.', 'Vikram R.', 'Neha J.', 'Arjun P.', 'Kavita L.'];
+  const actions = ['bought 1K Subscribers', 'deposited ₹500', 'ordered 5K Views', 'deposited ₹1,000', 'bought 2K Likes', 'deposited ₹250'];
+
+  function addVirtualFeedItem() {
+    const feed = document.getElementById('virtualBuyersFeed');
+    if (!feed) return;
+    const name = buyerNames[Math.floor(Math.random() * buyerNames.length)];
+    const action = actions[Math.floor(Math.random() * actions.length)];
+    const isDeposit = action.includes('deposited');
+    const initials = name.split(' ').map(n => n[0]).join('');
+    const colors = ['#EF4444', '#3B82F6', '#10B981', '#8B5CF6', '#F59E0B'];
+    const bg = colors[Math.floor(Math.random() * colors.length)];
+    const row = document.createElement('div');
+    row.className = 'lm-row';
+    row.innerHTML = `
+      <div class="lm-left">
+        <div class="lm-avatar" style="background:${bg};">${initials}</div>
+        <div class="lm-info">
+          <div class="lm-user">${name}</div>
+          <div class="lm-action">${action}</div>
+        </div>
+      </div>
+      <div class="lm-right">
+        <span class="${isDeposit ? 'lm-badge-dep' : 'lm-badge-buy'}">${isDeposit ? 'DEPOSIT' : 'ORDER'}</span>
+        <div class="lm-time">Just now</div>
+      </div>
+    `;
+    feed.prepend(row);
+    if (feed.children.length > 4) feed.lastChild.remove();
+  }
+
+  function updateOnlineCount() {
+    const el = document.getElementById('liveActiveBuyersCount');
+    if (el) el.textContent = (1200 + Math.floor(Math.random() * 600)).toLocaleString() + ' Online';
+    const boostEl = document.getElementById('boostLiveOrdersCount');
+    if (boostEl) boostEl.textContent = (200 + Math.floor(Math.random() * 300)) + ' Buying Now';
+  }
+
+  // ==================== INIT ====================
+  VoiceAssistant.init();
+  updateVoiceToggleUI();
+  renderServiceCards();
+  addVirtualFeedItem();
+  setTimeout(addVirtualFeedItem, 2000);
+  setInterval(addVirtualFeedItem, 8000);
+  setInterval(updateOnlineCount, 15000);
+  updateOnlineCount();
+
+  document.getElementById('recentActivityList').innerHTML = `
+    <div class="activity-item"><div class="act-left"><span class="status-dot-ok">✓</span>Account created</div><span style="color:#6B7280;font-size:12px;">Just now</span></div>
+    <div class="activity-item"><div class="act-left"><span class="status-dot-ok">✓</span>Welcome bonus applied</div><span style="color:#6B7280;font-size:12px;">Just now</span></div>
+  `;
+
+  // Auto welcome voice
+  setTimeout(() => {
+    if (VoiceAssistant.enabled) {
+      VoiceAssistant.speak('Namaste! SMMBoost mein aapka swagat hai. Main Aarohi hoon. Aap koi bhi button dabayein, main aapko voice mein guide karungi. Profile par click karne se voice band ho jayegi.', { duration: 10000, priority: true });
+      initVoiceCommands();
+      setTimeout(() => {
+        voiceCommandActive = true;
+        try { voiceCommandRecognition.start(); } catch(e) {}
+      }, 10000);
+    }
+  }, 1500);
+
+</script>
+</body>
+</html>
